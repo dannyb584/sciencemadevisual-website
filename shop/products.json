@@ -2,6 +2,14 @@
   "updated": "2026-12-01",
   "products": [
     {
+      "id": "woolly-mammoth-skull",
+      "title": "Woolly Mammoth Skull: 3D Printed Ice Age Fossil",
+      "price": "£34.99",
+      "url": "https://www.etsy.com/uk/listing/4630117744/woolly-mammoth-skull-ornament-3d-printed",
+      "image": "https://www.sciencemadevisual.co.uk/images/shop/woolly-mammoth-skull.jpg",
+      "added": "2026-12-01"
+    },
+    {
       "id": "woolly-mammoth-skull-stl",
       "title": "Woolly Mammoth Skull: Digital STL File",
       "price": "£4.19",

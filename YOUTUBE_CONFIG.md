@@ -22,6 +22,12 @@ When Danny says "new video" or "add latest video":
 - `EvnCz4aHabw` — Episode 2: How Do Statins Work
 - `zIMnScXuXqw` — Episode 3: Allergic to Penicillin? Meet the Macrolide Antibiotics
 - `jQhUiEYLv5M` — Episode 4: How Do GLP-1 Weight-Loss Jabs Actually Work
+- `1_SOTHTNIhA` — Episode 5: How Co-careldopa Actually Works
+- `Qw4OejeOuIk` — Episode 6: SGLT2i's — The Diabetes Pill That Made a Room of Cardiologists Gasp
+- `TII6ds7Qd-s` — Episode 7: SSRIs & SNRIs Explained by a Pharmacist
+- `78j6NRIsgrM` — Antidepressants: The Myths vs Studies & What the Evidence Actually Says
+- `jI_DpCFIp78` — Episode 9: How Oxycodone Works (added 6 Dec 2026)
+- `RCem4QFmMmA` — Episode 10: How Morphine Actually Works (added 6 Dec 2026)
 
 ### Pharmacy Leadership
 - `UFZdjqLfsf4` — Pharmacy & Healthcare Leadership - A new series!

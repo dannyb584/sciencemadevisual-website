@@ -11,6 +11,10 @@ adding a product here updates both once it is pushed to main.
         --url "https://www.etsy.com/uk/listing/4618693468" \\
         --photo "/path/to/real/photo.jpg"
 
+--url is the Etsy listing. For a product that is only on TikTok Shop, give its TikTok Shop
+product link instead (https://shop.tiktok.com/view/product/<number> or www.tiktok.com/.../product/<number>):
+it then shows on the website's Shop grid, but not in the app, which opens Etsy links only.
+
 Options:
     --id slug       the product id and image name (made from the title if left out)
     --date Y-M-D    the "added" date (today if left out)
@@ -69,19 +73,34 @@ def slugify(title: str) -> str:
     return slug
 
 
+ETSY_HOSTS = ("www.etsy.com", "etsy.com")
+TIKTOK_HOSTS = ("www.tiktok.com", "shop.tiktok.com", "tiktok.com")
+
+
 def clean_url(url: str) -> str:
+    """An Etsy listing link, or a TikTok Shop product link for a product that is not on Etsy.
+
+    When a product is on both, give the Etsy link: the SMV Pharmacology app opens Etsy links only,
+    so a TikTok-only product shows on the website's Shop grid but not in the app.
+    """
     parts = urlsplit(url.strip())
-    if parts.scheme != "https" or parts.netloc not in ("www.etsy.com", "etsy.com"):
-        fail(f"the url should be an https Etsy listing link, not {url!r}")
-    if not listing_id(parts.path):
-        fail(f"the url has no /listing/<number> in it: {url!r}")
+    if parts.scheme != "https" or parts.netloc not in ETSY_HOSTS + TIKTOK_HOSTS:
+        fail(f"the url should be an https Etsy listing or TikTok Shop product link, not {url!r}")
+    if not listing_id(url):
+        where = "/listing/<number>" if parts.netloc in ETSY_HOSTS else "/product/<number>"
+        fail(f"the url has no {where} in it: {url!r}")
     # Drop tracking (?ref=..., #...) so the same listing always looks the same
     return urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/"), "", ""))
 
 
 def listing_id(url_or_path: str) -> str | None:
+    """'etsy:<n>' or 'tiktok:<n>', so the same listing is caught however its link is written."""
+    host = urlsplit(url_or_path).netloc
+    if host in TIKTOK_HOSTS:
+        match = re.search(r"/product/(\d+)", url_or_path)
+        return f"tiktok:{match.group(1)}" if match else None
     match = re.search(r"/listing/(\d+)", url_or_path)
-    return match.group(1) if match else None
+    return f"etsy:{match.group(1)}" if match else None
 
 
 def clean_price(price: str) -> str:
@@ -134,7 +153,7 @@ def refuse_duplicates(feed: dict, product_id: str, url: str) -> None:
     new_listing = listing_id(url)
     for p in feed["products"]:
         if p["url"].rstrip("/") == url or listing_id(p["url"]) == new_listing:
-            fail(f"that Etsy listing is already in the feed as {p['id']!r} ({p['title']})")
+            fail(f"that listing is already in the feed as {p['id']!r} ({p['title']})")
         if p["id"] == product_id:
             fail(f"the id {product_id!r} is taken by {p['title']!r}; pass a different --id")
 

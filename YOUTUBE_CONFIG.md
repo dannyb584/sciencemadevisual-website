@@ -28,6 +28,7 @@ When Danny says "new video" or "add latest video":
 - `78j6NRIsgrM` — Antidepressants: The Myths vs Studies & What the Evidence Actually Says
 - `jI_DpCFIp78` — Episode 9: How Oxycodone Works (added 6 Dec 2026)
 - `RCem4QFmMmA` — Episode 10: How Morphine Actually Works (added 6 Dec 2026)
+- `o9mJMkaXnAw` — Pharmacology Is a Road Trip (app promo Short, added 15 Dec 2026)
 
 ### Pharmacy Leadership
 - `UFZdjqLfsf4` — Pharmacy & Healthcare Leadership - A new series!

@@ -282,7 +282,7 @@
     .app-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
     .app-name a { display: inline-block; padding-block: .7rem .3rem; margin-top: -.7rem; min-height: 44px; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .app-line { line-height: 1.45; color: var(--muted); }
-    .app-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+    .app-links { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
     .app-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: .95rem; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
     /* ── ABOUT, CONTACT ───────────────────────────────────── */
@@ -366,13 +366,13 @@
       .nav-links { gap: 0; }
       .nav-links > li > a:not(.btn) { padding: 0 .65rem; font-size: .9rem; }
     }
-    @media (max-width: 56.25em) {
+    @media (max-width: 60em) {
       section { padding-block: 3.6rem; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
       .hero-art { width: 39vw; }
       .split, .closing { grid-template-columns: minmax(0, 1fr); }
-      .series-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .series-grid { grid-template-columns: repeat(auto-fill, minmax(max(10.5rem, 28%), 1fr)); }
     }
     @media (max-width: 700px) {
       #hero { padding-top: calc(var(--nav-h) + .5rem); min-height: 0; }
@@ -388,7 +388,7 @@
       .hero-film .film-play { width: 84px; }
       .hero-film .btn { padding: 0 1.1rem; }
       .split { gap: 1.6rem; }
-      .app-links { column-gap: .7rem; }
+      .app-links { column-gap: .55rem; }
       .section-foot { margin-top: 2rem; }
       .app-shelf { margin-top: 1.9rem; grid-template-columns: 1fr; gap: 1.6rem; }
       .app-shelf img { width: 68px; height: 68px; }
@@ -403,13 +403,14 @@
 
     /* Large text: the site name gives way before the menu button, and buttons and words wrap */
     .nav-logo { min-width: 0; line-height: 1.15; }
+    @media (min-width: 60.01em) { .nav-logo { white-space: nowrap; flex: none; } }
     .hamburger, .logo-icon { flex: none; }
     @media (max-width: 700px) {
       .nav-logo { font-size: min(1.1rem, 5.4vw); }
       .btn, .pill { white-space: normal; max-width: 100%; }
       main, footer { overflow-wrap: break-word; }
       #appShelf { overflow-wrap: anywhere; }
-      #appShelf * { min-width: 0; }
+      #appShelf li, #appShelf li > div { min-width: 0; }
       #appShelf img { flex: none; }
       .hero-film { flex-wrap: wrap; }
       .hero-film > div { flex: 1 1 11rem; min-width: 0; }
@@ -991,7 +992,7 @@
     return `<li><img src="images/apps/${a.icon}.webp" alt="" width="84" height="84" loading="lazy" decoding="async">
       <div><h3 class="app-name"><a href="${page('support')}">${escapeHTML(a.name)}</a></h3>
       <p class="app-line">${escapeHTML(a.line)}</p>
-      <div class="app-links">${a.store ? out(`https://apps.apple.com/gb/app/${a.store}`, 'App Store') : ''}${a.film ? out(`https://www.youtube.com/shorts/${a.film}`, 'Film') : ''}<a href="${page('privacy')}">Privacy${forApp}</a><a href="${page('terms')}">Terms${forApp}</a></div></div></li>`;
+      <div class="app-links">${a.store ? out(`https://apps.apple.com/gb/app/${a.store}`, 'App Store') : ''}<a href="${page('privacy')}">Privacy${forApp}</a><a href="${page('terms')}">Terms${forApp}</a>${a.film ? out(`https://www.youtube.com/shorts/${a.film}`, 'Film') : ''}</div></div></li>`;
   }).join('');
 
   // ── Contact form: our own messages in place of the browser's bubbles ──

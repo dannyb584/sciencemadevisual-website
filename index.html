@@ -256,13 +256,15 @@
     }
 
     /* ── APPS ─────────────────────────────────────────────── */
-    .app-shelf { list-style: none; margin-top: 2.25rem; }
-    .app-shelf li { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .85rem 0; border-top: 1px solid var(--border); }
-    .app-shelf img { width: 64px; height: 64px; border-radius: 22.5%; }
-    .app-name { flex: 1 1 14em; font-size: clamp(1.35rem, 2.5vw, 2.1rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
-    .app-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-    .app-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-weight: 500; text-underline-offset: 4px; }
-    .app-links a.store { color: var(--white); font-weight: 700; }
+    .app-shelf { list-style: none; margin-top: 2.75rem; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.5rem 2rem; }
+    .app-shelf li { display: flex; align-items: flex-start; gap: 1.1rem; min-width: 0; }
+    .app-shelf li > div { min-width: 0; }
+    .app-shelf img { flex: none; width: 84px; height: 84px; border-radius: 22.5%; box-shadow: 0 0 0 1px var(--border); }
+    .app-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+    .app-name a { display: inline-block; padding-block: .7rem .3rem; margin-top: -.7rem; min-height: 44px; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .app-line { line-height: 1.45; color: var(--muted); }
+    .app-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+    .app-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: .95rem; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
     /* ── ABOUT, CONTACT ───────────────────────────────────── */
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
@@ -353,6 +355,7 @@
     @media (max-width: 1100px) {
       .series-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
       .shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .app-shelf { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .leadership-inner { grid-template-columns: 1fr; gap: 2.5rem; }
       .leadership-copy { padding-right: 0; }
       .hero-inner { gap: 1.5rem; }
@@ -377,9 +380,8 @@
       .leadership-copy .lead-art { display: none; }
       .film-meta { font-size: .8rem; }
       .section-foot { margin-top: 2rem; }
-      .app-shelf { margin-top: 1.5rem; }
-      .app-shelf li { padding-block: .7rem .3rem; row-gap: 0; }
-      .app-name { flex-basis: 100%; }
+      .app-shelf { margin-top: 1.9rem; grid-template-columns: 1fr; gap: 1.6rem; }
+      .app-shelf img { width: 68px; height: 68px; }
       .filter-pills { flex-wrap: nowrap; overflow-x: auto; margin: 1.4rem -5vw 1.75rem; padding: 4px 5vw; scrollbar-width: none; }
       .filter-pills::-webkit-scrollbar { display: none; }
       .pill { flex: none; }
@@ -507,8 +509,8 @@
 <!-- ── APPS ─────────────────────────────────────────────── -->
 <section id="apps" class="on-base">
   <div class="section-inner">
-    <h2 class="section-title">Apps, and help with them</h2>
-    <p class="section-subtitle">Danny makes these too. Each one has its own support page.</p>
+    <h2 class="section-title">Apps by Danny</h2>
+    <p class="section-subtitle">Each name opens that app's support page.</p>
     <ul class="app-shelf" id="appShelf"></ul>
   </div>
 </section>
@@ -929,26 +931,29 @@
     });
 
   // ── Apps ──
-  // Only apps confirmed on the App Store, A to Z until Danny picks an order. Add `icon` (a
-  // square picture in this site's folder) and it shows beside the name. Not listed yet:
-  // Duo Cover Notes, Strike Off Tasks and Duo Tick List (apps/cover-notes, apps/strike,
-  // apps/tick); they were in App Review when this was written.
+  // A to Z until Danny picks an order. `store` only where the App Store address is on record;
+  // `line` comes from the app's own support or terms page; `icon` is images/apps/<icon>.webp.
   const APPS = [
-    { name: 'Aisle: Pencil Shopping List', page: '/apps/aisle/', store: 'aisle-pencil-shopping-list/id6839398177' },
-    { name: 'Carry Book', page: '/carry-book/', store: 'carry-book-golf-yardages/id6832724342' },
-    { name: 'Chalkboard Notes', page: '/apps/chalkboard-notes/', store: 'chalkboard-notes/id6839387904' },
-    { name: 'Essay Blueprint', page: '/essay-blueprint/', store: 'essay-blueprint-plan-cite/id6832986111' },
-    { name: 'Focus Seedbed', page: '/focus-seedbed/', store: 'focus-seedbed/id6832059539' },
-    { name: 'Interchange', page: '/interchange/', store: 'interchange-london-tube-map/id6832957154' },
-    { name: 'Pharmacology Made Visual', page: '/app/', folders: true },
-    { name: 'Scribble Alive', page: '/apps/scribble/', store: 'scribble-alive/id6839398067' },
-    { name: 'Stickman Duel', page: '/apps/stickman-duel/', store: 'stickman-duel/id6840337767' }
+    { name: 'Aisle: Pencil Shopping List', icon: 'aisle', page: '/apps/aisle/', store: 'aisle-pencil-shopping-list/id6839398177', line: 'A handwritten shopping list, in the order you walk round the shop.' },
+    { name: 'Carry Book', icon: 'carry-book', page: '/carry-book/', store: 'carry-book-golf-yardages/id6832724342', line: 'A yardage book for your own golf clubs.' },
+    { name: 'Chalkboard Notes', icon: 'chalkboard-notes', page: '/apps/chalkboard-notes/', store: 'chalkboard-notes/id6839387904', line: 'A chalkboard for your finger or Apple Pencil, with a duster that sweeps it clean.' },
+    { name: 'Duo Cover Notes', icon: 'cover-notes', page: '/apps/cover-notes/', line: 'Handwritten notes with a tidy typed view. Circle a line to make it an action.' },
+    { name: 'Duo Tick List', icon: 'tick', page: '/apps/tick/', line: 'Checklists you tick by hand, ready made or your own.' },
+    { name: 'Essay Blueprint', icon: 'essay-blueprint', page: '/essay-blueprint/', store: 'essay-blueprint-plan-cite/id6832986111', line: 'Turns an assignment brief into a plan with word counts, and keeps your sources.' },
+    { name: 'Focus Seedbed', icon: 'focus-seedbed', page: '/focus-seedbed/', store: 'focus-seedbed/id6832059539', line: 'A focus timer that grows a plant while you work.' },
+    { name: 'Interchange', icon: 'interchange', page: '/interchange/', store: 'interchange-london-tube-map/id6832957154', line: 'An offline map and journey planner for London\'s Tube, Elizabeth line, DLR and Overground.' },
+    { name: 'Pharmacology Made Visual', icon: 'pharmacology', page: '/app/', folders: true, store: 'pharmacology-made-visual/id6828572565', film: 'o9mJMkaXnAw', line: 'Learn about medicines, for students and healthcare professionals.' },
+    { name: 'Scribble Alive', icon: 'scribble', page: '/apps/scribble/', store: 'scribble-alive/id6839398067', line: 'Draw something and it comes alive. It knows 1,575 things.' },
+    { name: 'Stickman Duel', icon: 'stickman-duel', page: '/apps/stickman-duel/', store: 'stickman-duel/id6840337767', line: 'Draw a weapon each, then watch the stickmen fight.' },
+    { name: 'Strike Off Tasks', icon: 'strike', page: '/apps/strike/', line: 'Write your tasks, then draw a line through each one when it is done.' }
   ];
   $('appShelf').innerHTML = APPS.map(a => {
-    const help = ['Support', 'Privacy', 'Terms'].map(w =>
-      `<a href="${a.page}${w.toLowerCase()}${a.folders ? '/' : '.html'}">${w}<span class="sr-only"> for ${escapeHTML(a.name)}</span></a>`).join('');
-    return `<li>${a.icon ? `<img src="${escapeHTML(a.icon)}" alt="" width="64" height="64" loading="lazy">` : ''}<h3 class="app-name">${escapeHTML(a.name)}</h3>
-      <div class="app-links">${a.store ? `<a class="store" href="https://apps.apple.com/gb/app/${a.store}" target="_blank" rel="noopener">App Store<span class="sr-only">: ${escapeHTML(a.name)}</span></a>` : ''}${help}</div></li>`;
+    const page = w => `${a.page}${w}${a.folders ? '/' : '.html'}`, forApp = `<span class="sr-only"> for ${escapeHTML(a.name)}</span>`;
+    const out = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}${forApp}</a>`;
+    return `<li><img src="images/apps/${a.icon}.webp" alt="" width="84" height="84" loading="lazy" decoding="async">
+      <div><h3 class="app-name"><a href="${page('support')}">${escapeHTML(a.name)}</a></h3>
+      <p class="app-line">${escapeHTML(a.line)}</p>
+      <div class="app-links">${a.store ? out(`https://apps.apple.com/gb/app/${a.store}`, 'App Store') : ''}${a.film ? out(`https://www.youtube.com/shorts/${a.film}`, 'Film') : ''}<a href="${page('privacy')}">Privacy${forApp}</a><a href="${page('terms')}">Terms${forApp}</a></div></div></li>`;
   }).join('');
 
   // ── Contact form: our own messages in place of the browser's bubbles ──

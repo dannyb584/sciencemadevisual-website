@@ -75,6 +75,10 @@
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .inline-link { text-decoration: underline; text-underline-offset: 3px; padding-block: .8rem; }
 
+    .skip-link { position: fixed; top: .75rem; left: 5%; z-index: 200; padding: .7rem 1.2rem; border-radius: var(--r-card); background: var(--off-white); color: var(--dark-text); font-weight: 700; transform: translateY(-200%); }
+    .skip-link:focus { transform: none; }
+    main:focus { outline: none; }
+
     /* ── NAV ──────────────────────────────────────────────── */
     .site-nav { position: fixed; inset: 0 0 auto; z-index: 100; background: rgba(7,39,45,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 5%; }
     .nav-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: calc(var(--nav-h) - 1px); }
@@ -280,7 +284,20 @@
     }
     .form-field ::placeholder { color: var(--muted-dark); opacity: 1; }
     .form-field textarea { resize: vertical; min-height: 130px; }
+    .form-hint { font-size: .9rem; color: var(--muted); }
+    .form-field [aria-invalid="true"] { border-color: var(--t-cardio); box-shadow: inset 0 0 0 1px var(--t-cardio); }
+    .form-error { display: flex; gap: .5rem; font-size: .95rem; font-weight: 600; line-height: 1.4; color: var(--t-cardio); }
+    .form-error::before { content: "!"; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--t-cardio); color: var(--dark-text); font-size: .85rem; line-height: 1.3rem; text-align: center; font-weight: 800; }
+    .form-result { border-radius: var(--r-card); }
+    .form-result:empty { display: none; }
+    .form-result.is-bad { padding: 1rem 1.2rem; border: 1px solid var(--t-cardio); background: var(--deep); }
+    .form-result.is-good { padding: 2rem; background: var(--card); align-self: start; }
+    .form-result.is-good:focus { outline: none; }
+    .form-result h3 { font-size: 1.5rem; line-height: 1.2; }
+    .form-result p { margin: .6rem 0 1.4rem; color: var(--muted); }
+    .form-result a { text-underline-offset: 3px; }
     .contact-form .btn { align-self: flex-start; }
+    .contact-form .btn[aria-disabled="true"] { opacity: .65; cursor: progress; }
     .form-note { font-size: .9rem; color: var(--muted-dark); }
 
     /* ── TIKTOK ───────────────────────────────────────────── */
@@ -381,6 +398,13 @@
       .cta-buttons .btn { flex: 1 1 0; padding-inline: .8rem; font-size: .92rem; }
     }
 
+    /* A phone on its side: the film takes the full height, title and Close beside it */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .stage[open] { grid-template: minmax(0,1fr) / auto minmax(0, 260px); justify-content: center; align-items: center; column-gap: 1.5rem; padding: .6rem 1.25rem; }
+      .stage-bar { flex-direction: column; align-items: flex-start; width: auto; }
+      .stage-title { flex: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -396,6 +420,7 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to the content</a>
 <nav class="site-nav" aria-label="Main">
   <div class="nav-inner">
     <a href="#hero" class="nav-logo"><img src="assets/logo-68.webp" srcset="assets/logo-68.webp 2x, assets/logo-168.webp 5x" alt="" width="34" height="34" class="logo-icon" />Science Made Visual</a>
@@ -423,7 +448,7 @@
 </nav>
 <div class="nav-scrim" id="navScrim" hidden></div>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <!-- The first four sections stack like sheets on wide screens. Ids sit on the slots, not the sections -->
 <div class="flow" id="flow">
 
@@ -522,30 +547,33 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Sponsored explainers and co-branded Shorts</span></li>
       </ul>
     </div>
-    <form class="contact-form" action="https://formsubmit.co/danny@pcce.co.uk" method="POST">
+    <form class="contact-form" id="contactForm" action="https://formsubmit.co/danny@pcce.co.uk" method="POST">
       <input type="hidden" name="_subject" value="New brand collaboration enquiry — Science Made Visual" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_captcha" value="false" />
+      <!-- FormSubmit brings the sender back here once it has taken the message -->
+      <input type="hidden" name="_next" value="https://www.sciencemadevisual.co.uk/?sent=1#contact" />
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
       <div class="form-row">
         <div class="form-field">
-          <label for="contactName">Name</label>
-          <input type="text" id="contactName" name="Name" required placeholder="Jane Smith" />
+          <label for="contactName">Your name</label>
+          <input type="text" id="contactName" name="Name" required autocomplete="name" data-missing="Enter your name." />
         </div>
         <div class="form-field">
-          <label for="contactCompany">Brand / Company</label>
-          <input type="text" id="contactCompany" name="Company" required placeholder="Your company" />
+          <label for="contactCompany">Brand or company</label>
+          <input type="text" id="contactCompany" name="Company" required autocomplete="organization" data-missing="Enter your brand or company." />
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-field">
           <label for="contactEmail">Email</label>
-          <input type="email" id="contactEmail" name="Email" required placeholder="jane@yourbrand.com" />
+          <input type="email" id="contactEmail" name="Email" required autocomplete="email" aria-describedby="contactEmailHint" data-missing="Enter your email address." data-wrong="That email address is not complete. It needs an @ and a domain." />
+          <p class="form-hint" id="contactEmailHint">The reply goes to this address.</p>
         </div>
         <div class="form-field">
-          <label for="contactInterest">I'm interested in</label>
+          <label for="contactInterest">Interested in (optional)</label>
           <select id="contactInterest" name="Interested in">
             <option value="">Select an option</option>
             <option value="Product review">Product review</option>
@@ -559,15 +587,19 @@
 
       <div class="form-field">
         <label for="contactMessage">Message</label>
-        <textarea id="contactMessage" name="Message" required placeholder="A bit about your brand and what you have in mind"></textarea>
+        <textarea id="contactMessage" name="Message" required aria-describedby="contactMessageHint" data-missing="Enter a message."></textarea>
+        <p class="form-hint" id="contactMessageHint">A bit about your brand and what you have in mind.</p>
       </div>
 
-      <button type="submit" class="btn btn-primary">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
-        Send enquiry
-      </button>
+      <div class="form-result is-bad" id="formFailed" role="alert"></div>
+      <button type="submit" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg><span>Send enquiry</span></button>
       <p class="form-note">This goes straight to danny@pcce.co.uk.</p>
     </form>
+    <div class="form-result is-good" id="formSent" tabindex="-1" hidden>
+      <h3>Your enquiry has been sent</h3>
+      <p>It has gone to danny@pcce.co.uk. The reply will come to the email address you gave.</p>
+      <button type="button" class="btn btn-primary" id="formAgain">Send another</button>
+    </div>
   </div>
 </section>
 
@@ -920,6 +952,52 @@
     return `<li>${a.icon ? `<img src="${escapeHTML(a.icon)}" alt="" width="64" height="64" loading="lazy">` : ''}<h3 class="app-name">${escapeHTML(a.name)}</h3>
       <div class="app-links">${a.store ? `<a class="store" href="https://apps.apple.com/gb/app/${a.store}" target="_blank" rel="noopener">App Store<span class="sr-only">: ${escapeHTML(a.name)}</span></a>` : ''}${help}</div></li>`;
   }).join('');
+
+  // ── Contact form: our own messages in place of the browser's bubbles ──
+  (() => {
+    const form = $('contactForm'), sent = $('formSent'), failed = $('formFailed');
+    const send = form.querySelector('[type="submit"]'), label = send.lastElementChild;
+    const fields = [...form.querySelectorAll('[required]')];
+    const problem = el => !el.value.trim() ? el.dataset.missing : el.validity.valid ? '' : el.dataset.wrong || el.validationMessage;
+    form.noValidate = true;
+    const show = el => {
+      const text = problem(el), id = `${el.id}Error`, hint = `${el.id}Hint`;
+      let note = $(id);
+      if (text && !note) {
+        note = document.createElement('p');
+        note.className = 'form-error'; note.id = id;
+        el.after(note);
+      }
+      if (note) { if (text) note.textContent = text; else note.remove(); }
+      if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      const about = [text && id, $(hint) && hint].filter(Boolean).join(' ');
+      if (about) el.setAttribute('aria-describedby', about); else el.removeAttribute('aria-describedby');
+      return !text;
+    };
+    fields.forEach(el => {
+      el.addEventListener('blur', () => { if (el.value) show(el); });          // an empty field is only wrong once you press Send
+      el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) show(el); });
+    });
+    let busy = false, slow = 0;
+    const ready = () => { busy = false; clearTimeout(slow); send.removeAttribute('aria-disabled'); label.textContent = 'Send enquiry'; };
+    const fail = text => { ready(); failed.innerHTML = `${text} You can also email <a href="mailto:danny@pcce.co.uk">danny@pcce.co.uk</a>.`; };
+    form.addEventListener('submit', e => {
+      if (busy) return e.preventDefault();
+      failed.textContent = '';
+      const wrong = fields.filter(el => !show(el));
+      if (wrong.length) { e.preventDefault(); wrong[0].focus(); return; }
+      if (navigator.onLine === false) { e.preventDefault(); fail('That did not send, because you are offline. What you wrote is still here.'); return; }
+      busy = true; send.setAttribute('aria-disabled', 'true'); label.textContent = 'Sending';
+      slow = setTimeout(() => fail('There has been no answer from the form service yet, so this may not have sent.'), 15000);
+    });
+    addEventListener('pageshow', e => { if (e.persisted) ready(); });   // back from a browser error page
+    if (new URLSearchParams(location.search).get('sent') === '1') {
+      form.hidden = true; sent.hidden = false;
+      history.replaceState(null, '', location.pathname + '#contact');
+      addEventListener('load', () => { $('contact').scrollIntoView({ behavior: 'instant' }); sent.focus({ preventScroll: true }); });
+    }
+    $('formAgain').addEventListener('click', () => { form.reset(); sent.hidden = true; form.hidden = false; $('contactName').focus(); });
+  })();
 
   // ── TikTok: nothing calls TikTok until a card is pressed (its embeds rate-limit repeated loads) ──
   // Give each its real `cover` still. Until then only the first card shows.

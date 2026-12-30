@@ -8,13 +8,13 @@ Everything lives in `index.html`: tokens at the top of the CSS, one script at th
 
 | Pattern | How it works |
 |---|---|
-| Tokens | Four grounds in turn: `--ground` `#05424E` (the teal the topic art is painted on), `--deep` `#031C21`, and off-white `.on-light` bands with dark text and a dark focus ring. Coral `--accent` `#FF7A59` is the only action colour, with `--dark-text` on it (6.1:1). One `--t-*` colour per drug class. Radii: `--r-btn`, `--r-card`, `--r-control`. |
-| Type | Headings use the system serif stack `--serif` (Iowan Old Style, Palatino, Georgia). Everything you press or read at length is Inter. |
+| Tokens | Danny's palette: near-black `--ground` `#0B0B16`, a step lighter `--deep` `#131326`, one off-white `.on-light` band with dark text, and one violet `.on-violet` band (`#6A48F5`, white on it 5.4:1). Cyan `--accent` `#22D3EE` is the only action colour, with `--dark-text` on it (10.8:1). One `--t-*` colour per drug class. Radii: `--r-btn`, `--r-card`, `--r-control`. |
+| Type | Headings use Bricolage Grotesque 800 (`--display`, Google Fonts). Everything you press or read at length is Inter. |
 | Motion opt-in | A tiny inline script in `<head>` adds `.motion` to `<html>` only when `prefers-reduced-motion` is not set. Every script check and hidden start state depends on it. |
 | Posters, not players | `SERIES` renders YouTube covers; no iframe exists until a poster is pressed. If `maxresdefault.jpg` is missing, the page falls back to `hqdefault.jpg`. |
 | Film stage | The pressed poster grows into a `<dialog>` with the player in it (400 ms) and shrinks back on Close or Esc. Focus returns to the poster. |
 | Film wall | Films run in `SERIES` order with the topic in each caption. `TOPICS` gives each drug class its keyword match and its `art`, so new entries need no extra field; a title that matches nothing is filed under "Other medicines". When the films stop short of the edge, `endCard` stretches the playlist link over the rest of the row, so any number of films ends level. |
-| Hero | Six pieces of topic art, drawn no larger than their 320 px files and blended with `lighten` so their grounds disappear. Beside the button sits a 96 px poster of the newest numbered episode; if its cover fails, the poster goes and the button stays. |
+| Hero | Six pieces of topic art, drawn no larger than their 320 px files. They are cut-out `.webp` files with clear backgrounds, so they sit on any colour; the teal `.jpg` originals stay beside them. Beside the button sits a 96 px poster of the newest numbered episode; if its cover fails, the poster goes and the button stays. |
 | Scroll reveal | The three card grids only: 20 px, 600 ms, 70 ms apart. Never body text or forms. |
 | Contact form | `novalidate` is set by script, so without script the browser still checks. Errors sit under the field with `aria-invalid`. It still posts to FormSubmit, whose `_next` brings the sender back to `/?sent=1`, where the page shows the sent message. Offline and no answer after 15 s each have their own message. |
 | TikTok | Opens in the film stage, so nothing on the page moves. |
@@ -25,7 +25,7 @@ Everything lives in `index.html`: tokens at the top of the CSS, one script at th
 - Animate only `transform` and `opacity` (GPU-cheap); a clip on one picture is fine. Never animate `width`/`top` on scroll.
 - One easing everywhere: `cubic-bezier(.2,.8,.2,1)`. Hover 180 ms in and 140 ms out, behind `@media (hover: hover)`. Press 0.97.
 - One idle motion per screen, one entrance per page.
-- Coral as text on `--bg-alt` is only 4.1:1: use it for large text and icons, not body copy.
+- Cyan is too faint for text or focus rings on the off-white band; use `--dark-text` there.
 - Always check mobile with `document.documentElement.scrollWidth === innerWidth`. Unwrapped flex rows are the usual cause of overflow.
 
 ## Library shortlist (licences checked on GitHub, 30 Oct 2026)

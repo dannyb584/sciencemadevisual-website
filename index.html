@@ -287,7 +287,7 @@
     .section-subtitle + .section-subtitle { margin-top: 1rem; }
     .roles { list-style: none; margin-top: 1.75rem; border-top: 1px solid var(--border); max-width: 41rem; }
     .roles li { padding: .8rem 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; line-height: 1.45; }
-    .roles .inline-link { padding-block: .7rem; }
+    .roles .inline-link { padding-block: .8rem; }
     .prose .roles + .small-print { margin-top: 1.5rem; }
     .prose .small-print { font-size: .95rem; color: var(--muted); }
     .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
@@ -389,6 +389,17 @@
       .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr)); width: 100%; gap: 0 1rem; }
       .closing > *, .cta-buttons { width: 100%; }
       .cta-buttons .btn { flex: 1 1 0; padding-inline: .8rem; font-size: .92rem; }
+    }
+
+    /* Large text: the site name gives way before the menu button, and buttons and words wrap */
+    .nav-logo { min-width: 0; line-height: 1.15; }
+    .hamburger, .logo-icon { flex: none; }
+    @media (max-width: 700px) {
+      .nav-logo { font-size: min(1.1rem, 5.4vw); }
+      .btn, .pill { white-space: normal; max-width: 100%; }
+      main, footer { overflow-wrap: anywhere; }
+      .hero-film { flex-wrap: wrap; }
+      .hero-film > div { flex: 1 1 11rem; min-width: 0; }
     }
 
     /* A phone on its side: the film takes the full height, title and Close beside it */

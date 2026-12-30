@@ -30,7 +30,7 @@
     :root {
       --ground:      #05424E;   /* the ground the topic art is painted on, so the art sits in the page */
       --bg:          #073B44;
-      --bg-alt:      #084650;
+      --bg-alt:      #084650;   /* the phone menu */
       --deep:        #031C21;   /* the darkest sections, and behind the film stage */
       --card:        #0E4A54;
       --border:      rgba(255,255,255,.14);
@@ -51,6 +51,8 @@
       --r-card:      14px;
       --shadow:      0 8px 30px rgba(3,28,33,.45);
       --shadow-lg:   0 20px 60px rgba(3,28,33,.6);
+      --serif:       'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+      --r-btn:       12px;
       --ease:        cubic-bezier(.2,.8,.2,1);
       --nav-h:       78px;
     }
@@ -106,13 +108,14 @@
 
     /* ── BUTTONS ──────────────────────────────────────────── */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 50px; padding: 0 1.6rem; border-radius: var(--r-control);
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 50px; padding: 0 1.6rem; border-radius: var(--r-btn);
       font: inherit; font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; border: 0; cursor: pointer;
       touch-action: manipulation; transition: transform .09s ease-out, background-color .14s;
     }
     .btn:active { transform: scale(.97); transition-duration: .12s; }
     .btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
     .btn-primary { background: var(--accent); color: var(--dark-text); }
+    .btn-quiet { background: none; color: var(--white); box-shadow: inset 0 0 0 1px var(--border-field); }
     .btn-youtube { background: var(--youtube); color: var(--white); }
     .btn-tiktok { background: var(--tiktok); color: var(--white); }
     .text-link {
@@ -123,6 +126,7 @@
     @media (hover: hover) {
       .nav-links > li > a:not(.btn):hover, .footer-links a:hover { color: var(--white); }
       .btn-primary:hover { background: var(--accent-hover); }
+      .btn-quiet:hover { box-shadow: inset 0 0 0 1px var(--white); }
       .btn-youtube:hover { background: #C40000; }
       .btn-tiktok:hover { background: #25252b; }
       .text-link:hover { background-size: 100% 2px; }
@@ -135,7 +139,7 @@
       background: var(--ground); display: flex; align-items: center;
     }
     .hero-inner { max-width: 1320px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2.5rem; align-items: center; }
-    .hero-copy h1 { font-size: clamp(2.9rem, 7.4vw, 7rem); font-weight: 800; line-height: .96; letter-spacing: -.05em; margin-bottom: 1.5rem; }
+    .hero-copy h1 { font-size: clamp(2.9rem, 7.4vw, 7rem); line-height: .98; letter-spacing: -.035em; white-space: nowrap; margin-bottom: 1.5rem; }
     .hero-copy .lead { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--muted); max-width: 32em; margin-bottom: 1.75rem; }
     /* The newest film: a small, sharp poster beside its title and button */
     .hero-film { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
@@ -154,10 +158,15 @@
 
     /* ── SECTIONS ─────────────────────────────────────────── */
     section { padding: 6.5rem 5%; position: relative; }
-    .on-alt { background: var(--bg-alt); }
-    .on-base { background: var(--bg); }
+    .on-ground { background: var(--ground); }
+    .on-deep { background: var(--deep); }
+    /* Off-white bands: the same names, dark text. The focus ring goes dark, as coral on off-white is too faint */
+    .on-light { --muted: #2F555C; --border: rgba(7,39,45,.14); background: var(--off-white); color: var(--dark-text); }
+    .on-light :focus-visible { outline-color: var(--dark-text); }
     .section-inner { max-width: 1320px; margin: 0 auto; }
-    .section-title { font-size: clamp(2.1rem, 4.4vw, 3.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; margin-bottom: 1.1rem; text-wrap: balance; }
+    /* Headings speak in a serif; everything you press or read at length stays in Inter */
+    h1, .section-title, .form-result h3 { font-family: var(--serif); font-weight: 700; }
+    .section-title { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: -.025em; margin-bottom: 1.1rem; text-wrap: balance; }
     .section-subtitle { color: var(--muted); max-width: 42em; font-size: 1.1rem; }
     .section-foot { margin-top: 2.75rem; }
 
@@ -266,18 +275,16 @@
 
     /* ── ABOUT, CONTACT ───────────────────────────────────── */
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
-    .fact-list { list-style: none; }
-    .fact-list li { display: flex; gap: .85rem; align-items: baseline; padding: .95rem 0; border-top: 1px solid var(--border); font-size: 1.1rem; color: var(--off-white); }
-    .fact-list li:first-child { border-top: 0; }
-    .fact-list svg { width: 20px; height: 20px; flex: none; fill: var(--accent); align-self: flex-start; margin-top: .3rem; }
-    .small-print { margin-top: 1.5rem; font-size: .95rem; color: var(--muted-dark); }
-    .contact-perks { margin-top: 1.5rem; }
+    .prose p { font-size: 1.15rem; line-height: 1.6; color: var(--off-white); max-width: 36em; }
+    .prose p + p { margin-top: 1.1rem; }
+    .section-subtitle + .section-subtitle { margin-top: 1rem; }
+    .prose .small-print { font-size: .95rem; color: var(--muted); }
     .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
     .form-field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
     .form-field label { font-size: .95rem; font-weight: 600; }
     .form-field input, .form-field select, .form-field textarea {
-      width: 100%; min-height: 48px; background: var(--deep); border: 1px solid var(--border-field); border-radius: var(--r-card); padding: .7rem 1rem;
+      width: 100%; min-height: 48px; background: var(--bg); border: 1px solid var(--border-field); border-radius: var(--r-card); padding: .7rem 1rem;
       color: var(--white); font: inherit; font-size: 1rem;
     }
     .form-field ::placeholder { color: var(--muted-dark); opacity: 1; }
@@ -288,7 +295,7 @@
     .form-error::before { content: "!"; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--t-cardio); color: var(--dark-text); font-size: .85rem; line-height: 1.3rem; text-align: center; font-weight: 800; }
     .form-result { border-radius: var(--r-card); }
     .form-result:empty { display: none; }
-    .form-result.is-bad { padding: 1rem 1.2rem; border: 1px solid var(--t-cardio); background: var(--deep); }
+    .form-result.is-bad { padding: 1rem 1.2rem; border: 1px solid var(--t-cardio); background: var(--bg); }
     .form-result.is-good { padding: 2rem; background: var(--card); align-self: start; }
     .form-result.is-good:focus { outline: none; }
     .form-result h3 { font-size: 1.5rem; line-height: 1.2; }
@@ -308,13 +315,11 @@
     .tt-card small { display: block; margin-top: .2rem; font-size: .9rem; color: #C9CDCE; }
     .tt-frame { width: 100%; max-width: 325px; height: 740px; border: 0; border-radius: var(--r-card); background: var(--tiktok); }
 
-    /* ── CLOSING BAND, FOOTER ─────────────────────────────── */
-    #subscribe-cta { background: var(--accent); color: var(--dark-text); text-align: center; }
-    #subscribe-cta :focus-visible { outline-color: var(--dark-text); }
-    #subscribe-cta .section-title { max-width: 14em; margin-inline: auto; }
-    #subscribe-cta p { max-width: 34em; margin: 0 auto 2rem; font-size: 1.1rem; }
-    .cta-buttons { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
-    footer { padding: 2.5rem 5%; background: var(--bg); }
+    /* ── CLOSING, FOOTER ──────────────────────────────────── */
+    .closing { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem 4rem; }
+    .closing .section-title { max-width: 11em; }
+    .cta-buttons { display: flex; gap: .75rem; flex-wrap: wrap; }
+    footer { padding: 2.5rem 5%; background: var(--deep); }
     .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; }
     .footer-links a { display: block; min-width: 44px; padding-block: .8rem; text-decoration: none; color: var(--muted); font-size: .95rem; transition: color .14s; }
@@ -401,7 +406,7 @@
       <li><a href="#apps">Apps</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a class="btn btn-youtube" href="https://www.youtube.com/@ScienceMadeVisual?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>Subscribe</a></li>
+      <li><a class="btn btn-quiet" href="https://www.youtube.com/@ScienceMadeVisual?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>Subscribe</a></li>
     </ul>
     <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile"><span></span><span></span><span></span></button>
   </div>
@@ -441,7 +446,7 @@
 </section>
 
 <!-- ── MEDICATIONS SERIES ───────────────────────────────── -->
-<section id="medications" class="on-alt">
+<section id="medications" class="on-deep">
   <div class="section-inner">
     <h2 class="section-title">How your medicines work</h2>
     <p class="section-subtitle">Each film takes one medicine and shows what it does inside the body, in three minutes or less. Made for nursing and medical students, and for anyone curious about their own prescription.</p>
@@ -454,7 +459,7 @@
 </section>
 
 <!-- ── LEADERSHIP SERIES ────────────────────────────────── -->
-<section id="leadership" class="on-base">
+<section id="leadership" class="on-ground">
   <div class="section-inner leadership-inner">
     <div class="leadership-copy">
       <img class="lead-art" src="images/topics/leadership.jpg" alt="" width="320" height="320" loading="lazy" decoding="async">
@@ -467,7 +472,7 @@
 </section>
 
 <!-- ── SHOP ─────────────────────────────────────────────── -->
-<section id="shop" class="on-alt">
+<section id="shop" class="on-deep">
   <div class="section-inner">
     <h2 class="section-title">3D printed designs</h2>
     <p class="section-subtitle">Danny designs and prints these as Lunchbox Designs. Some arrive finished; the STL files are for printing at home.</p>
@@ -481,7 +486,7 @@
 </section>
 
 <!-- ── APPS ─────────────────────────────────────────────── -->
-<section id="apps" class="on-base">
+<section id="apps" class="on-light">
   <div class="section-inner">
     <h2 class="section-title">Apps by Danny</h2>
     <p class="section-subtitle">Each name opens that app's support page.</p>
@@ -490,33 +495,25 @@
 </section>
 
 <!-- ── ABOUT ────────────────────────────────────────────── -->
-<section id="about" class="on-alt">
+<section id="about" class="on-ground">
   <!-- A photograph of Danny belongs in the first column, above the heading (waiting for the real photo) -->
   <div class="section-inner split">
-    <div>
-      <h2 class="section-title">Made by a working pharmacist</h2>
-      <p class="section-subtitle">Science Made Visual is Danny Bartlett. Every film is written and checked by someone who prescribes these medicines and leads clinical teams day to day.</p>
+    <h2 class="section-title">Made by a working pharmacist</h2>
+    <div class="prose">
+      <p>Science Made Visual is Danny Bartlett. Every film is written and checked by someone who prescribes these medicines and leads clinical teams day to day.</p>
+      <p>Danny is a qualified independent prescribing pharmacist in the UK, Clinical Director for Pharmacy at Well Life Clinic Group, and the founder of <a class="inline-link" href="https://www.pcce.co.uk" target="_blank" rel="noopener">PCCE</a>, primary care clinical education and consultancy. He is a national speaker on clinical leadership and workforce development.</p>
       <p class="small-print">The films are for education. They are not medical advice.</p>
     </div>
-    <ul class="fact-list">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Qualified independent prescribing pharmacist, UK</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Clinical Director for Pharmacy at Well Life Clinic Group</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Founder of <a class="inline-link" href="https://www.pcce.co.uk" target="_blank" rel="noopener">PCCE</a>, primary care clinical education and consultancy</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>National speaker on clinical leadership and workforce development</span></li>
-    </ul>
   </div>
 </section>
 
 <!-- ── CONTACT / BRAND COLLABORATIONS ──────────────────── -->
-<section id="contact" class="on-base">
+<section id="contact" class="on-deep">
   <div class="section-inner split">
     <div>
       <h2 class="section-title">Work with Science Made Visual</h2>
       <p class="section-subtitle">Danny works with brands in pharmacology, healthcare and beyond. He tests the product himself and gives an honest, clinically grounded review.</p>
-      <ul class="fact-list contact-perks">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Product features and honest reviews</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Sponsored explainers and co-branded Shorts</span></li>
-      </ul>
+      <p class="section-subtitle">That can be a product feature and honest review, a sponsored explainer or a co-branded Short.</p>
     </div>
     <form class="contact-form" id="contactForm" action="https://formsubmit.co/danny@pcce.co.uk" method="POST">
       <input type="hidden" name="_subject" value="New brand collaboration enquiry — Science Made Visual" />
@@ -575,7 +572,7 @@
 </section>
 
 <!-- ── ON TIKTOK ────────────────────────────────────────── -->
-<section id="tiktok" class="on-alt">
+<section id="tiktok" class="on-ground">
   <div class="section-inner split" style="align-items:center">
     <div>
       <h2 class="section-title">Also on TikTok</h2>
@@ -586,10 +583,12 @@
 </section>
 
 <!-- ── SUBSCRIBE ────────────────────────────────────────── -->
-<section id="subscribe-cta">
-  <div class="section-inner">
-    <h2 class="section-title">Never blank on a mechanism again.</h2>
-    <p>New films on medicines and leadership go up on YouTube and TikTok.</p>
+<section id="subscribe-cta" class="on-light">
+  <div class="section-inner closing">
+    <div>
+      <h2 class="section-title">Never blank on a mechanism again.</h2>
+      <p class="section-subtitle">New films on medicines and leadership go up on YouTube and TikTok.</p>
+    </div>
     <div class="cta-buttons">
       <a class="btn btn-youtube" href="https://www.youtube.com/@ScienceMadeVisual?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.5 20.45 12 20.45 12 20.45s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>Subscribe</a>
       <a class="btn btn-tiktok" href="https://www.tiktok.com/@sciencemadevisual" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.78.12V9.66a5.7 5.7 0 0 0-.78-.05 5.7 5.7 0 1 0 5.7 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.26-1.48z"/></svg>Follow</a>

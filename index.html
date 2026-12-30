@@ -146,7 +146,7 @@
       background: var(--ground); display: flex; align-items: center;
     }
     .hero-inner { max-width: 1320px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2.5rem; align-items: center; }
-    .hero-copy h1 { font-size: clamp(2.9rem, 7.4vw, 7rem); line-height: .98; letter-spacing: -.035em; white-space: nowrap; margin-bottom: 1.5rem; }
+    .hero-copy h1 { font-size: max(clamp(2.9rem, 7.4vw, 7rem), min(2.6rem, 20vw)); line-height: .98; letter-spacing: -.035em; white-space: nowrap; margin-bottom: 1.5rem; }
     .hero-copy .lead { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--muted); max-width: 32em; margin-bottom: 1.75rem; }
     /* The newest film: a small, sharp poster beside its title and button */
     .hero-film { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
@@ -235,9 +235,10 @@
     .stage-film .poster, .stage-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .stage-film iframe { opacity: 0; transition: opacity .25s; }
     .stage-film iframe.is-ready { opacity: 1; }
-    .stage-bar { display: flex; align-items: center; gap: 1rem; width: min(100%, 860px * 9 / 16, (100vh - 6.4rem) * 9 / 16); }
-    .stage-title { flex: 1; font-size: 1rem; font-weight: 600; line-height: 1.35; }
-    .stage-close { min-height: 44px; padding: 0 1.2rem; background: var(--off-white); color: var(--dark-text); }
+    .stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; width: min(100%, 860px * 9 / 16, (100vh - 6.4rem) * 9 / 16); }
+    .stage-title { flex: 1 1 100%; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+    .stage-out { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 600; text-underline-offset: 4px; }
+    .stage-close { margin-left: auto; min-height: 44px; padding: 0 1.2rem; background: var(--off-white); color: var(--dark-text); }
 
     /* ── SHOP ─────────────────────────────────────────────── */
     .shop-stage { display: grid; margin-top: 2.75rem; }
@@ -282,14 +283,14 @@
     .app-name a { display: inline-block; padding-block: .7rem .3rem; margin-top: -.7rem; min-height: 44px; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .app-line { line-height: 1.45; color: var(--muted); }
     .app-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
-    .app-links a { display: inline-flex; align-items: center; min-width: 24px; min-height: 44px; font-size: .95rem; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .app-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: .95rem; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
     /* ── ABOUT, CONTACT ───────────────────────────────────── */
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
     .prose p { font-size: 1.15rem; line-height: 1.6; color: var(--off-white); max-width: 36em; }
     .prose p + p { margin-top: 1.1rem; }
     .section-subtitle + .section-subtitle { margin-top: 1rem; }
-    .about-photo { width: min(100%, 420px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; border-radius: var(--r-card); margin-top: 1.75rem; }
+    .about-photo { width: min(100%, 360px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 3%; border-radius: 50%; margin-top: 1.75rem; } /* the file itself is cut from a round picture */
     .roles { list-style: none; margin-top: 1.75rem; border-top: 1px solid var(--border); max-width: 41rem; }
     .roles li { padding: .8rem 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; line-height: 1.45; }
     .roles .inline-link { padding-block: .8rem; }
@@ -353,20 +354,23 @@
     }
 
     /* ── RESPONSIVE ───────────────────────────────────────── */
-    @media (max-width: 1100px) {
+    @media (max-width: 68.75em) {
       .series-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
       .shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
       .app-shelf { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .leadership-inner { grid-template-columns: 1fr; gap: 2.5rem; }
       .leadership-copy { padding-right: 0; }
       .hero-inner { gap: 1.5rem; }
+      .hero-film .film-play { width: 96px; }
+      .hero-film .film-title { font-size: 1.15rem; }
       .nav-links { gap: 0; }
       .nav-links > li > a:not(.btn) { padding: 0 .65rem; font-size: .9rem; }
     }
-    @media (max-width: 900px) {
+    @media (max-width: 56.25em) {
       section { padding-block: 3.6rem; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
+      .hero-art { width: 39vw; }
       .split, .closing { grid-template-columns: minmax(0, 1fr); }
       .series-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
     }
@@ -374,7 +378,7 @@
       #hero { padding-top: calc(var(--nav-h) + .5rem); min-height: 0; }
       .hero-inner { grid-template-columns: minmax(0,1fr); gap: 1rem; }
       .hero-art { order: -1; width: min(80%, 420px); aspect-ratio: 1 / .92; margin-inline: auto; }
-      .hero-copy h1 { font-size: min(14.2vw, 4.5rem); margin-bottom: 1rem; }
+      .hero-copy h1 { white-space: normal; font-size: max(min(14.2vw, 4.5rem), min(2.6rem, 20vw)); margin-bottom: 1rem; }
       .hero-copy .lead { margin-bottom: 1.4rem; }
       /* two across, or one when the text is large */
       .series-grid, .shop-grid, .leadership-inner .series-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 40%)), 1fr)); gap: 1.9rem 1rem; }
@@ -384,7 +388,7 @@
       .hero-film .film-play { width: 84px; }
       .hero-film .btn { padding: 0 1.1rem; }
       .split { gap: 1.6rem; }
-      .app-links { column-gap: .85rem; }
+      .app-links { column-gap: .7rem; }
       .section-foot { margin-top: 2rem; }
       .app-shelf { margin-top: 1.9rem; grid-template-columns: 1fr; gap: 1.6rem; }
       .app-shelf img { width: 68px; height: 68px; }
@@ -411,6 +415,7 @@
       .hero-film > div { flex: 1 1 11rem; min-width: 0; }
     }
 
+    @media (max-width: 16em) { .app-shelf li { flex-direction: column; } }
     @media (max-width: 21.5em) {
       .hero-film .film-play { width: 72px; }
       .hero-film .btn { padding: 0 .8rem; }
@@ -666,7 +671,7 @@
 <!-- ── FILM STAGE ───────────────────────────────────────── -->
 <dialog class="stage" id="stage" aria-labelledby="stageTitle">
   <div class="stage-film" id="stageFilm"></div>
-  <div class="stage-bar"><p class="stage-title" id="stageTitle"></p><button type="button" class="btn stage-close" id="stageClose">Close</button></div>
+  <div class="stage-bar"><p class="stage-title" id="stageTitle" role="status"></p><a class="stage-out" id="stageOut" target="_blank" rel="noopener">Watch on YouTube</a><button type="button" class="btn stage-close" id="stageClose">Close</button></div>
 </dialog>
 
 <script>
@@ -793,11 +798,12 @@
     if (!s) return { transform: 'scale(.96)', borderRadius: '14px', opacity: 0 };   // no poster to grow from: a plain fade
     return { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${s})`, borderRadius: `${14 / s}px` };
   };
-  function openFilm(f, home, trigger, src) {
+  function openFilm(f, home, trigger) {
     if (playing) return;
     playing = { home, trigger };
-    const shown = home.querySelector('.poster');   // TikTok cards have none
+    const shown = home.querySelector('.poster');
     $('stageTitle').textContent = f.title;
+    $('stageOut').href = `https://www.youtube.com/shorts/${encodeURIComponent(f.id)}`;
     if (shown) stageFilm.innerHTML = `<img class="poster${shown.classList.contains('is-small') ? ' is-small' : ''}" src="${escapeHTML(shown.currentSrc || shown.src)}" alt="">`;
     // Made inside the press itself, or phones will not start the film
     const player = document.createElement('iframe');
@@ -805,8 +811,16 @@
     player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     player.allowFullscreen = true;
     player.referrerPolicy = 'strict-origin-when-cross-origin';
-    player.src = src || `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&playsinline=1&rel=0`;
-    const loaded = new Promise(r => player.addEventListener('load', r, { once: true }));
+    player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
+    // YouTube's player answers when asked; a blocked page never does, so the film's cover stays up instead
+    const loaded = new Promise((yes, no) => {
+      const hear = e => { if (e.source === player.contentWindow && e.origin.includes('youtube')) { stop(); yes(); } };
+      const ask = setInterval(() => { if (player.contentWindow) player.contentWindow.postMessage('{"event":"listening"}', '*'); }, 250);
+      const late = setTimeout(() => { stop(); if (player.isConnected) { player.remove(); $('stageTitle').textContent = 'This film will not load here. Try it on YouTube.'; } no(); }, 12000);
+      const stop = () => { clearInterval(ask); clearTimeout(late); removeEventListener('message', hear); };
+      addEventListener('message', hear);
+      playing.stop = stop;
+    });
     stageFilm.append(player);
     lockPage(true);
     stage.showModal();
@@ -824,6 +838,7 @@
     if (!playing || playing.closing) return;
     const { home, trigger, grow } = playing;
     playing.closing = true;
+    playing.stop();
     const player = stageFilm.querySelector('iframe');
     if (player) player.remove();   // stops the sound at once and shows the poster again
     if (motion) {
@@ -1025,7 +1040,7 @@
     $('formAgain').addEventListener('click', () => { form.reset(); sent.hidden = true; form.hidden = false; $('contactName').focus(); });
   })();
 
-  // ── TikTok: nothing calls TikTok until a card is pressed (its embeds rate-limit repeated loads) ──
+  // ── TikTok: plain links, because its embeds put a cookie notice over the film ──
   // Give each its real `cover` still. Until then only the first card shows.
   const TIKTOKS = [
     { id: '7667898325093387542', title: 'How Do Calcium Channel Blockers Work', cover: 'https://i.ytimg.com/vi/_06TcN-B6sw/oardefault.jpg' },
@@ -1033,15 +1048,8 @@
     { id: '7667929826015202582', title: '3D Studio Tour', cover: '' }
   ];
   $('ttList').innerHTML = TIKTOKS.filter((t, i) => i === 0 || t.cover).map(t => `
-    <button type="button" class="tt-card" data-tt="${t.id}">${t.cover ? `<img src="${escapeHTML(t.cover)}" alt="" loading="lazy">` : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.78.12V9.66a5.7 5.7 0 0 0-.78-.05 5.7 5.7 0 1 0 5.7 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.26-1.48z"/></svg>'}
-      <span><b>${escapeHTML(t.title)}</b><small>Play here, from TikTok</small></span></button>`).join('');
-  $('ttList').addEventListener('click', e => {
-    const btn = e.target.closest('.tt-card');
-    if (!btn) return;
-    // It opens in the film stage, so nothing on the page moves
-    openFilm({ title: btn.querySelector('b').textContent }, btn.parentElement, btn, `https://www.tiktok.com/embed/v2/${btn.dataset.tt}`);
-  });
-
+    <a class="tt-card" href="https://www.tiktok.com/@sciencemadevisual/video/${t.id}" target="_blank" rel="noopener">${t.cover ? `<img src="${escapeHTML(t.cover)}" alt="" loading="lazy">` : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.78.12V9.66a5.7 5.7 0 0 0-.78-.05 5.7 5.7 0 1 0 5.7 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.26-1.48z"/></svg>'}
+      <span><b>${escapeHTML(t.title)}</b><small>Watch on TikTok</small></span></a>`).join('');
   // ── Scroll reveal: the three card grids, nothing else ──
   if (motion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(e => {

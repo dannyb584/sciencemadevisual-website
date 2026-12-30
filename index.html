@@ -6,7 +6,7 @@
   <title>Science Made Visual | Pharmacology &amp; Healthcare Explainers by Danny Bartlett</title>
   <meta name="description" content="Short animated films about how medicines work, from calcium channel blockers to morphine. Written and checked by Danny Bartlett, a prescribing pharmacist." />
   <link rel="canonical" href="https://www.sciencemadevisual.co.uk/" />
-  <meta name="theme-color" content="#073B44" />
+  <meta name="theme-color" content="#05424E" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Science Made Visual" />
   <meta property="og:title" content="Science, made visual." />
@@ -28,6 +28,7 @@
        Deep sea teal ground, coral for actions, one colour per drug class.
        Three radii only: control, card, sheet. Everything uses these names. */
     :root {
+      --ground:      #05424E;   /* the ground the topic art is painted on, so the art sits in the page */
       --bg:          #073B44;
       --bg-alt:      #084650;
       --deep:        #031C21;   /* behind the stacked sections and the film stage */
@@ -132,24 +133,26 @@
 
     /* ── HERO ─────────────────────────────────────────────── */
     #hero > section {
-      min-height: 100vh; min-height: 100svh; padding: calc(var(--nav-h) + 2rem) 5% 2rem;
-      background: linear-gradient(160deg, var(--bg) 0%, #0B5C66 100%); display: flex; align-items: center;
+      min-height: min(100vh, 900px); min-height: min(100svh, 900px); padding: calc(var(--nav-h) + 1.5rem) 5% 2rem;
+      background: var(--ground); display: flex; align-items: center;
     }
-    .hero-inner { max-width: 1320px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4rem; align-items: center; position: relative; }
-    .hero-copy h1 { font-size: clamp(2.9rem, 7.9vw, 7.25rem); font-weight: 800; line-height: .96; letter-spacing: -.05em; margin-bottom: 1.75rem; width: fit-content; }
-    .hero-copy .lead { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--muted); max-width: 32em; margin-bottom: 2rem; }
-    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.75rem; width: fit-content; }
-    .hero-film { height: min(calc(100vh - var(--nav-h) - 4rem), 760px); height: min(calc(100svh - var(--nav-h) - 4rem), 760px); aspect-ratio: 9 / 16; }
-    .hero-film .film-play { height: 100%; }
-    .hero-film .poster { box-shadow: none; }
-    .hero-film.is-waiting .poster { clip-path: inset(100% 0 0 0); }
-    .hero-film.is-waiting .play-mark { opacity: 0; }
-    /* Five pills at the edges. The script keeps them off the text and the film */
-    .hero-pills { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-    .hero-pills svg { position: absolute; left: 0; top: 0; height: auto; overflow: visible; pointer-events: auto; cursor: grab; user-select: none; transition: opacity .2s; }
-    .hero-pills svg.is-hidden { opacity: 0; pointer-events: none; }
-    .hero-pills svg.held { cursor: grabbing; }
-    @media (pointer: coarse) { .hero-pills svg { pointer-events: none; } }
+    .hero-inner { max-width: 1320px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2.5rem; align-items: center; }
+    .hero-copy h1 { font-size: clamp(2.9rem, 7.4vw, 7rem); font-weight: 800; line-height: .96; letter-spacing: -.05em; margin-bottom: 1.5rem; }
+    .hero-copy .lead { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--muted); max-width: 32em; margin-bottom: 1.75rem; }
+    /* The newest film: a small, sharp poster beside its title and button */
+    .hero-film { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
+    .hero-film .film-play { flex: none; width: 96px; }
+    .hero-film .film-play.no-cover { display: none; }
+    .hero-film .film-meta { margin: 0; font-size: .95rem; color: var(--muted); }
+    .hero-film .film-title { font-size: 1.15rem; margin: .1rem 0 .85rem; }
+    .hero-art { position: relative; width: min(46vw, 660px, calc(100vh - var(--nav-h) - 3rem)); width: min(46vw, 660px, calc(100svh - var(--nav-h) - 3rem)); aspect-ratio: 1; }
+    .hero-art img { position: absolute; width: var(--s); left: var(--l); top: var(--t); height: auto; mix-blend-mode: lighten; mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); }
+    .hero-art img:nth-child(1) { --n: 1; --s: 33%; --l: 1%;  --t: 6%; }
+    .hero-art img:nth-child(2) { --n: 2; --s: 38%; --l: 61%; --t: 2%; }
+    .hero-art img:nth-child(3) { --n: 3; --s: 36%; --l: 0%;  --t: 62%; }
+    .hero-art img:nth-child(4) { --n: 4; --s: 36%; --l: 65%; --t: 36%; }
+    .hero-art img:nth-child(5) { --n: 5; --s: 34%; --l: 41%; --t: 66%; }
+    .hero-art img:nth-child(6) { --n: 6; --s: 48%; --l: 24%; --t: 18%; }
 
     /* ── SECTIONS ─────────────────────────────────────────── */
     section { padding: 6.5rem 5%; position: relative; }
@@ -165,19 +168,19 @@
     .film { position: relative; min-width: 0; }
     .film-play { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: none; color: inherit; cursor: pointer; border-radius: var(--r-card); touch-action: manipulation; transition: transform .14s ease-out; }
     .poster-frame { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--card); }
-    .hero-film .poster-frame { background: none; }
     .poster { width: 100%; height: 100%; object-fit: cover; }
+    .no-cover .poster { visibility: hidden; }
+    .no-cover::after { content: attr(data-title); position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; font-weight: 600; line-height: 1.35; }
     .poster.is-small { transform: scale(1.34); }   /* YouTube's 4:3 fallback has bars above and below */
-    .play-mark { position: absolute; right: .7rem; bottom: .7rem; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); transition: opacity .3s; }
-    .play-mark svg { width: 20px; height: 20px; margin-left: 2px; fill: var(--dark-text); }
-    .hero-film .play-mark { width: 64px; height: 64px; right: 1rem; bottom: 1rem; }
-    .hero-film .play-mark svg { width: 30px; height: 30px; }
+    /* The play mark sits in the caption, never on the poster, so it cannot cover a film's own words */
+    .play-mark { flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); }
+    .play-mark svg { width: .85rem; height: .85rem; margin-left: 1px; fill: var(--dark-text); }
     .film-play:active { transform: scale(.99); transition-duration: .12s; }
     .film.is-open .film-play, .hero-film.is-open .film-play { visibility: hidden; }
-    .film-meta { margin-top: .8rem; font-size: .85rem; font-weight: 600; color: var(--tc, var(--muted)); }
-    .film .film-play + .film-title { margin-top: .8rem; }
-    .film-title { margin-top: .15rem; font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--off-white); overflow-wrap: break-word; }
+    .film-meta { display: flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .85rem; font-weight: 600; color: var(--tc, var(--muted)); }
+    .film-title { margin-top: .3rem; font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--off-white); overflow-wrap: break-word; }
     @media (hover: hover) {
+      .film { cursor: pointer; }
       .film-play:hover { transform: translateY(-4px); transition-duration: .18s; }
       .film-play:hover::before { content: ""; position: absolute; inset: 0 0 -4px; }   /* fills the gap it leaves */
     }
@@ -346,6 +349,8 @@
     /* ── REVEAL: the three card grids only ────────────────── */
     @media (prefers-reduced-motion: no-preference) {
       .motion [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+      .motion .hero-art img { animation: art-in .9s var(--ease) backwards; animation-delay: calc((6 - var(--n)) * 60ms); }
+      @keyframes art-in { from { opacity: 0; transform: scale(.9); } }
       .motion [data-reveal].in { opacity: 1; transform: none; }
     }
 
@@ -355,7 +360,7 @@
       .shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
       .leadership-inner { grid-template-columns: 1fr; gap: 2.5rem; }
       .leadership-copy { padding-right: 0; }
-      .hero-inner { gap: 2.5rem; }
+      .hero-inner { gap: 1.5rem; }
       .nav-links { gap: 0; }
       .nav-links > li > a:not(.btn) { padding: 0 .65rem; font-size: .9rem; }
     }
@@ -367,11 +372,11 @@
       .series-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
     }
     @media (max-width: 700px) {
-      #hero > section { padding-top: calc(var(--nav-h) + 1.75rem); }
-      .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
-      .hero-copy h1 { font-size: min(14.2vw, 4.5rem); margin-bottom: 1.1rem; }
+      #hero > section { padding-top: calc(var(--nav-h) + .5rem); min-height: 0; }
+      .hero-inner { grid-template-columns: 1fr; gap: 1rem; }
+      .hero-art { order: -1; width: min(100%, 420px); aspect-ratio: 1 / .92; margin-inline: auto; }
+      .hero-copy h1 { font-size: min(14.2vw, 4.5rem); margin-bottom: 1rem; }
       .hero-copy .lead { margin-bottom: 1.4rem; }
-      .hero-film { height: auto; width: 100%; max-width: 420px; }
       .series-grid, .shop-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.9rem 1rem; }
       .leadership-inner .series-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .leadership-copy .lead-art { display: none; }
@@ -388,8 +393,6 @@
       .app-shelf { margin-top: 1.5rem; }
       .app-shelf li { padding-block: .7rem .3rem; row-gap: 0; }
       .app-name { flex-basis: 100%; }
-      .hero-actions { gap: .5rem 1.2rem; }
-      .hero-actions .btn { padding: 0 1.3rem; }
       .filter-pills { flex-wrap: nowrap; overflow-x: auto; margin: 1.4rem -5vw 1.75rem; padding: 4px 5vw; scrollbar-width: none; }
       .filter-pills::-webkit-scrollbar { display: none; }
       .pill { flex: none; }
@@ -454,17 +457,22 @@
 
 <!-- ── HERO ─────────────────────────────────────────────── -->
 <div id="hero"><section>
-  <div class="hero-pills" id="heroPills" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-copy">
       <h1>Science,<br>made visual.</h1>
       <p class="lead">Short animated films about how medicines work: the receptors, channels and pathways behind a prescription. Written and checked by a prescribing pharmacist.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary" id="heroWatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Watch</span></button>
-        <a class="text-link" href="#medications"><span>See all <span id="filmCount"></span> films</span></a>
-      </div>
+      <div class="hero-film" id="heroFilm"></div><!-- filled from SERIES: always the newest numbered episode -->
+      <a class="text-link" href="#medications"><span>See all <span id="filmCount"></span> medicine films</span></a>
     </div>
-    <div class="hero-film" id="heroFilm"></div><!-- filled from SERIES: always the newest numbered episode -->
+    <!-- The site's own topic art, drawn no larger than its files (320 px). Its ground is the hero's ground -->
+    <div class="hero-art" aria-hidden="true">
+      <img src="images/topics/sglt2.jpg" alt="" width="320" height="320">
+      <img src="images/topics/careldopa.jpg" alt="" width="320" height="320">
+      <img src="images/topics/macrolides.jpg" alt="" width="320" height="320">
+      <img src="images/topics/ssri.jpg" alt="" width="320" height="320">
+      <img src="images/topics/glp1.jpg" alt="" width="320" height="320">
+      <img src="images/topics/ccb.jpg" alt="" width="320" height="320" fetchpriority="high">
+    </div>
   </div>
 </section></div>
 
@@ -708,12 +716,12 @@
   // ── Posters: a picture until you press it, so the page loads no players ──
   const PLAY = '<span class="play-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
   const posterImg = (f, eager) => `<img class="poster" src="https://i.ytimg.com/vi/${escapeHTML(f.id)}/maxresdefault.jpg" data-yt="${escapeHTML(f.id)}" alt="" width="1280" height="720" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
-  const playButton = (f, eager) => `<button type="button" class="film-play" data-play="${escapeHTML(f.id)}" aria-label="Play: ${escapeHTML(f.title)}"><span class="poster-frame">${posterImg(f, eager)}</span>${PLAY}</button>`;
+  const playButton = (f, eager) => `<button type="button" class="film-play" data-play="${escapeHTML(f.id)}" data-title="${escapeHTML(f.title)}" aria-label="Play: ${escapeHTML(f.title)}"><span class="poster-frame">${posterImg(f, eager)}</span></button>`;
   // No large cover on YouTube: it answers with an error or a 120 px stand-in, so use the smaller one
   const smallerCover = e => {
     const img = e.target;
-    if (!img.dataset || !img.dataset.yt || img.classList.contains('is-small')) return;
-    if (e.type === 'load' && img.naturalWidth > 120) return;
+    if (!img.dataset || !img.dataset.yt || (e.type === 'load' && img.naturalWidth > 120)) return;
+    if (img.classList.contains('is-small')) { img.closest('.film-play').classList.add('no-cover'); return; }   // neither cover came
     img.classList.add('is-small');
     img.src = `https://i.ytimg.com/vi/${img.dataset.yt}/hqdefault.jpg`;
   };
@@ -723,7 +731,7 @@
   const filmCard = f => `
     <div class="film" data-topic="${f.topic.key}">
       ${playButton(f)}
-      ${f.topic === LEADERSHIP ? '' : `<p class="film-meta">${escapeHTML(f.topic.label)}${f.ep ? `, ep ${f.ep}` : ''}</p>`}
+      <p class="film-meta">${PLAY}${escapeHTML(f.topic.label)}${f.ep ? `, ep ${f.ep}` : ''}</p>
       <p class="film-title">${escapeHTML(f.title)}</p>
     </div>`;
   const capsuleArt = c => `<path d="M9 1h13v16H9a8 8 0 0 1 0-16z" fill="var(${c})"/><path d="M22 1h13a8 8 0 0 1 0 16H22z" fill="#F1FAFA"/><rect x="7" y="4" width="28" height="2.6" rx="1.3" fill="#fff" opacity=".5"/>`;
@@ -738,30 +746,16 @@
   const groups = [...TOPICS, MORE].map(t => ({ t, films: meds.filter(f => f.topic === t) })).filter(g => g.films.length);
   $('medicationsGrid').innerHTML = groups.map(g => topicHead(g.t, g.films.length) + g.films.map(filmCard).join('')).join('');
   $('leadershipGrid').innerHTML = '<div class="topic-head phone-only"><div class="topic-art"><img src="images/topics/leadership.jpg" alt="" width="320" height="320" loading="lazy" decoding="async"></div></div>' + lead.map(filmCard).join('');
-  $('filmCount').textContent = allFilms.length;
+  $('filmCount').textContent = meds.length;   // the same count as the filter's All
 
-  // ── Hero: the newest numbered episode, at size ──
-  // HERO_STILL: put a wide or tall still from the newest film here (for example
-  // 'images/hero.jpg') and it replaces YouTube's cover, which is only 720 px high.
-  const HERO_STILL = '';
+  // ── Hero: the topic art leads, with the newest numbered episode beside its button ──
   (() => {
     const box = $('heroFilm');
     const f = meds.reduce((a, b) => (b.ep >= a.ep ? b : a));
-    box.innerHTML = playButton(f, true);
-    const pic = box.querySelector('.poster');
-    if (HERO_STILL) { delete pic.dataset.yt; pic.src = HERO_STILL; }
-    $('heroWatch').lastElementChild.textContent = f.ep ? `Watch episode ${f.ep}` : 'Watch the newest film';
+    box.innerHTML = `${playButton(f, true)}
+      <div><p class="film-meta">Newest film</p><p class="film-title">${escapeHTML(f.title)}</p>
+      <button type="button" class="btn btn-primary" id="heroWatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${f.ep ? `Watch episode ${f.ep}` : 'Watch it'}</span></button></div>`;
     $('heroWatch').addEventListener('click', () => openFilm(f, box, $('heroWatch')));
-    if (!motion) return;
-    // Media entrance, once: the window opens in 900 ms, the picture settles for 1300 ms
-    box.classList.add('is-waiting');
-    const ready = pic.decode().catch(() => {});
-    Promise.race([ready, new Promise(r => setTimeout(r, 1200))]).then(() => {
-      const ease = 'cubic-bezier(.22,1,.36,1)';
-      box.classList.remove('is-waiting');
-      pic.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: ease });
-      pic.animate([{ transform: 'scale(1.15)' }, { transform: 'none' }], { duration: 1300, easing: ease });
-    });
   })();
 
   // ── Film stage: the poster you pressed grows into the player, and shrinks back ──
@@ -771,7 +765,8 @@
 
   // The poster's place on the page, as a transform of the stage's film
   const fromPoster = () => {
-    const a = playing.home.querySelector('.film-play').getBoundingClientRect(), b = stageFilm.getBoundingClientRect(), s = a.width / b.width;
+    const from = playing.home.querySelector('.film-play'), a = from ? from.getBoundingClientRect() : { width: 0 }, b = stageFilm.getBoundingClientRect(), s = a.width / b.width;
+    if (!s) return { transform: 'scale(.96)', borderRadius: '14px', opacity: 0 };   // no poster to grow from: a plain fade
     return { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${s})`, borderRadius: `${14 / s}px` };
   };
   function openFilm(f, home, trigger) {
@@ -826,7 +821,7 @@
   stage.addEventListener('cancel', e => { e.preventDefault(); closeFilm(); });
   stage.addEventListener('click', e => { if (e.target === stage) closeFilm(); });
   document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-play]');
+    const card = e.target.closest('.film'), btn = e.target.closest('[data-play]') || (card && card.querySelector('[data-play]'));   // the caption plays it too
     if (btn) openFilm(allFilms.find(f => f.id === btn.dataset.play), btn.parentElement, btn);
   });
 
@@ -1017,95 +1012,6 @@
     f.src = `https://www.tiktok.com/embed/v2/${btn.dataset.tt}`;
     btn.replaceWith(f); f.focus();
   });
-
-  // ── Hero pills: five, at the edges. They glide, can be thrown, and never sit on the text or the film ──
-  (() => {
-    const box = $('heroPills'), hero = $('hero').firstElementChild;
-    const tablet = c => `<circle cx="10" cy="10" r="9" fill="var(${c})"/><path d="M3 10h14" stroke="rgba(7,39,45,.45)" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="6.5" r="2" fill="#fff" opacity=".45"/>`;
-    // [kind, colour, left, top, width in px, rotation]
-    const PILLS = [
-      ['c', '--t-cardio',      .05, .13, 88, -25],
-      ['t', '--t-metabolic',   .33, .14, 36,   0],
-      ['c', '--t-antibiotics', .11, .90, 104, 16],
-      ['t', '--t-mental',      .46, .88, 42,   0],
-      ['c', '--t-neuro',       .585, .16, 72, -52]
-    ];
-    box.innerHTML = PILLS.map(([k, c, , , w]) =>
-      `<svg class="is-hidden" width="${w}" viewBox="${k === 'c' ? '0 0 44 18' : '0 0 20 20'}">${k === 'c' ? capsuleArt(c) : tablet(c)}</svg>`).join('');
-    const TOP = 84, PAD = 18; // clear of the nav bar, and of every zone
-    let W = 0, H = 0, zones = [], running = false, ptr = null;
-    // r is the half-size of the space a pill needs at any angle
-    const P = [...box.children].map((el, i) => {
-      const [k, , hx, hy, w, a] = PILLS[i], h = k === 'c' ? w * 18 / 44 : w;
-      return { el, hx, hy, w, h, r: Math.max(w, h) / 2, x: 0, y: 0, vx: 0, vy: 0, a, va: 0, held: false, t: i * 1.3 };
-    });
-    const inZone = p => zones.find(z => p.x > z.l - p.r && p.x < z.r + p.r && p.y > z.t - p.r && p.y < z.b + p.r);
-    const draw = p => {
-      p.el.style.transform = `translate(${p.x - p.w / 2}px, ${p.y - p.h / 2}px) rotate(${p.a}deg)`;
-      p.el.classList.toggle('is-hidden', !!inZone(p));
-    };
-    // Sizes come from offsets, so the hero sinking back as you scroll does not disturb them
-    const place = el => { let l = 0, t = 0, e = el; while (e && e !== hero) { l += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return { l: l - PAD, t: t - PAD, r: l + el.offsetWidth + PAD, b: t + el.offsetHeight + PAD }; };
-    const measure = () => {
-      W = box.clientWidth; H = box.clientHeight;
-      zones = [...document.querySelectorAll('.hero-copy > *, .hero-film')].map(place);
-      P.forEach(p => { p.homeX = Math.min(Math.max(p.hx * W, p.r), W - p.r); p.homeY = Math.min(Math.max(p.hy * H, TOP + p.r), H - p.r);
-        p.x = p.homeX; p.y = p.homeY; p.vx = p.vy = 0; p.off = !!inZone(p); draw(p); });
-    };
-    measure();
-    new ResizeObserver(measure).observe(hero);
-    document.fonts && document.fonts.ready.then(measure);
-    if (!motion) return;   // still pills, already placed clear of the text
-
-    const track = e => {
-      const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
-      if (ptr && now > ptr.t) { const dt = now - ptr.t; ptr.vx = (x - ptr.x) / dt * 16; ptr.vy = (y - ptr.y) / dt * 16; }
-      ptr = { x, y, t: now, vx: ptr ? ptr.vx : 0, vy: ptr ? ptr.vy : 0 };
-    };
-    hero.addEventListener('pointermove', track, { passive: true });
-    hero.addEventListener('pointerleave', () => { ptr = null; });
-    P.forEach(p => p.el.addEventListener('pointerdown', e => {
-      const el = p.el;
-      e.preventDefault(); el.setPointerCapture(e.pointerId); track(e);
-      const dx = ptr.x - p.x, dy = ptr.y - p.y;
-      p.held = true; p.vx = p.vy = 0; el.classList.add('held');
-      const move = ev => { track(ev); p.x = ptr.x - dx; p.y = ptr.y - dy; };
-      const drop = () => {
-        const cap = v => Math.max(-38, Math.min(38, v));
-        p.vx = cap(ptr ? ptr.vx : 0); p.vy = cap(ptr ? ptr.vy : 0); p.va = p.vx * .6; p.held = false;
-        el.classList.remove('held');
-        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', drop); el.removeEventListener('pointercancel', drop);
-      };
-      el.addEventListener('pointermove', move); el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
-    }));
-    const step = () => {
-      if (!running) return;
-      P.forEach(p => {
-        if (p.off) return;     // no room for this one at this size
-        if (!p.held) {
-          if (ptr) { // a moving pointer nudges nearby pills; a still one lets you grab them
-            const dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.hypot(dx, dy) || 1, R = 70 + p.r, speed = Math.min(Math.hypot(ptr.vx, ptr.vy), 30);
-            if (d < R && speed > 1.5) {
-              const f = (R - d) / R;
-              p.vx += (dx / d * speed * .12 + ptr.vx * .18) * f; p.vy += (dy / d * speed * .12 + ptr.vy * .18) * f;
-              p.va += (dx > 0 ? 1 : -1) * f * speed * .25;
-            }
-          }
-          if (Math.hypot(p.vx, p.vy) < 2) { p.vx += (p.homeX - p.x) * .0009; p.vy += (p.homeY - p.y) * .0009; } // drift home when calm
-          p.t += .016; p.vy += Math.sin(p.t) * .015; // gentle bob
-          p.vx *= .965; p.vy *= .965; p.va *= .95;
-          p.x += p.vx; p.y += p.vy; p.a += p.va;
-          if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx) * .7; } else if (p.x > W - p.r) { p.x = W - p.r; p.vx = -Math.abs(p.vx) * .7; }
-          if (p.y < TOP + p.r) { p.y = TOP + p.r; p.vy = Math.abs(p.vy) * .7; } else if (p.y > H - p.r) { p.y = H - p.r; p.vy = -Math.abs(p.vy) * .7; }
-        }
-        draw(p);
-      });
-      if (ptr) { ptr.vx *= .8; ptr.vy *= .8; }
-      requestAnimationFrame(step);
-    };
-    // Only animate while the hero is on screen
-    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(step); }).observe(hero);
-  })();
 
   // ── Scroll reveal: the three card grids, nothing else ──
   if (motion && 'IntersectionObserver' in window) {

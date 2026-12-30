@@ -186,6 +186,7 @@
     .film-play:active { transform: scale(.99); transition-duration: .12s; }
     .film.is-open .film-play, .hero-film.is-open .film-play { visibility: hidden; }
     .film-meta { display: flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .85rem; font-weight: 600; color: var(--tc, var(--muted)); }
+    .film-meta .ep { white-space: nowrap; }
     .film-title { margin-top: .3rem; font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--off-white); overflow-wrap: break-word; }
     @media (hover: hover) {
       .film { cursor: pointer; }
@@ -353,14 +354,20 @@
     }
     @media (max-width: 700px) {
       #hero { padding-top: calc(var(--nav-h) + .5rem); min-height: 0; }
-      .hero-inner { grid-template-columns: 1fr; gap: 1rem; }
+      .hero-inner { grid-template-columns: minmax(0,1fr); gap: 1rem; }
       .hero-art { order: -1; width: min(100%, 420px); aspect-ratio: 1 / .92; margin-inline: auto; }
       .hero-copy h1 { font-size: min(14.2vw, 4.5rem); margin-bottom: 1rem; }
       .hero-copy .lead { margin-bottom: 1.4rem; }
       .series-grid, .shop-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.9rem 1rem; }
       .leadership-inner .series-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .leadership-copy .lead-art { display: none; }
-      .film-meta { font-size: .8rem; }
+      .film-meta { font-size: .78rem; gap: .35rem; letter-spacing: -.01em; }
+      .film-meta .play-mark { width: 1.2rem; height: 1.2rem; }
+      .hero-film { gap: 1rem; }
+      .hero-film .film-play { width: 84px; }
+      .hero-film .btn { padding: 0 1.1rem; }
+      .split { gap: 1.6rem; }
+      .app-links { column-gap: .85rem; }
       .section-foot { margin-top: 2rem; }
       .app-shelf { margin-top: 1.9rem; grid-template-columns: 1fr; gap: 1.6rem; }
       .app-shelf img { width: 68px; height: 68px; }
@@ -369,7 +376,7 @@
       .pill { flex: none; }
       .form-row { grid-template-columns: 1fr; }
       .product-options a { flex-direction: column; align-items: flex-start; gap: .1rem; }
-      .footer-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; width: 100%; gap: 0 1rem; }
+      .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr)); width: 100%; gap: 0 1rem; }
       .closing > *, .cta-buttons { width: 100%; }
       .cta-buttons .btn { flex: 1 1 0; padding-inline: .8rem; font-size: .92rem; }
     }
@@ -695,11 +702,11 @@
   const filmCard = f => `
     <div class="film" data-topic="${f.topic.key}">
       ${playButton(f)}
-      <p class="film-meta">${PLAY}${escapeHTML(f.topic.label)}${f.ep ? `, ep ${f.ep}` : ''}</p>
+      <p class="film-meta">${PLAY}<span>${escapeHTML(f.topic.label)}${f.ep ? `, <span class="ep">ep ${f.ep}</span>` : ''}</span></p>
       <p class="film-title">${escapeHTML(f.title)}</p>
     </div>`;
   const groups = [...TOPICS, MORE].map(t => ({ t, films: meds.filter(f => f.topic === t) })).filter(g => g.films.length);
-  $('medicationsGrid').innerHTML = groups.flatMap(g => g.films).map(filmCard).join('');
+  $('medicationsGrid').innerHTML = meds.map(filmCard).join('');
   $('leadershipGrid').innerHTML = lead.map(filmCard).join('');
 
   // Every row is full: when the films stop short of the edge, the playlist link takes

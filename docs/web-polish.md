@@ -2,41 +2,31 @@
 
 Reusable patterns and a vetted library shortlist for making Danny's static sites (SMV, PCCE) feel more alive without adding a build step.
 
-## What the SMV site uses now (no dependencies)
+## What the SMV site uses now (no dependencies, redesigned 30 Dec 2026)
 
-Everything lives in `index.html`, in the CSS block and script section both labelled **ENGAGEMENT LAYER**.
+Everything lives in `index.html`: tokens at the top of the CSS, one script at the foot.
 
 | Pattern | How it works |
 |---|---|
-| Motion opt-in | A tiny inline script in `<head>` adds `.motion` to `<html>` only when `prefers-reduced-motion` is not set. All hiding and animation is scoped under `.motion`, so content is always visible without JS and for reduced-motion users. |
-| Scroll reveal | `IntersectionObserver` adds `data-reveal` and `--i` (stagger index) to elements, then `.in` when they enter view. The CSS fades and slides them up with `transition-delay: calc(var(--i) * 70ms)`. After revealing, `data-reveal` is removed so card hover transitions go back to normal. |
-| Filter pills | Built from the `TOPICS` keyword map in the script. Each episode's drug class comes from its title, so new `SERIES` entries need no extra field. Buttons use `aria-pressed`, and an `aria-live` line announces "Showing X of Y". |
-| Category chips | `.chip` / `.chip-accent`: topic and episode number on each video card, "3D printed" / "STL file" badges on shop cards. |
-| Pill nav | An absolutely positioned `.nav-pill` slides (`transform` + `width`) to whichever nav link's section is in view. Uses `IntersectionObserver` with `rootMargin: -45% 0px -50% 0px`. |
-| Scroll progress | CSS-only, `animation-timeline: scroll(root)` inside `@supports`. Browsers without support simply don't show it. |
-| Marquee | The list is duplicated once in JS (copy marked `aria-hidden`), then animated with `translateX(calc(-50% - gap/2))` for a seamless loop. Pauses on hover/focus; with reduced motion it becomes a static wrapped row. |
-| Counter | `requestAnimationFrame` with ease-out-cubic counts up to the total number of `SERIES` episodes. |
-| Spotlight hover | `pointermove` sets `--mx/--my` on the card, and a `::after` radial gradient follows the cursor. |
-
-### Snippet: reveal on scroll (drop-in)
-
-```html
-<script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
-<style>
-  .motion [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i,0) * 70ms); }
-  .motion [data-reveal].in { opacity: 1; transform: none; }
-</style>
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('[data-reveal]').forEach((el, i) => { el.style.setProperty('--i', i % 6); io.observe(el); });
-</script>
-```
+| Tokens | Ocean teal ground (`--bg` `#073B44`, `--bg-alt` `#084650`), coral `--accent` `#FF7A59` as the only action colour with `--dark-text` on it (6.1:1), one `--t-*` colour per drug class. Three radii: `--r-control`, `--r-card`, `--r-sheet`. Shadows and dimming use the deep teal `rgba(3,28,33,...)`, never black. |
+| Motion opt-in | A tiny inline script in `<head>` adds `.motion` to `<html>` only when `prefers-reduced-motion` is not set. Every script check and hidden start state depends on it. |
+| Posters, not players | `SERIES` renders YouTube covers; no iframe exists until a poster is pressed. If `maxresdefault.jpg` is missing, the page falls back to `hqdefault.jpg`. |
+| Film stage | The pressed poster grows into a `<dialog>` with the player in it (400 ms) and shrinks back on Close or Esc. Focus returns to the poster. |
+| Topic groups | `TOPICS` gives each drug class its keyword match and its `art` from `images/topics/`. Films are grouped from their titles, so new `SERIES` entries need no extra field. |
+| Hero film | Always the newest numbered episode in `SERIES.medications`. `HERO_STILL` swaps in a dedicated picture. It opens once like a shutter (900 ms) while the picture settles (1300 ms). |
+| Hero pills | Five, the only idle motion on the page. The script measures the text and film as zones and hides any pill that enters one, or has no room. |
+| Scroll reveal | The three card grids only: 20 px, 600 ms, 70 ms apart. Never body text or forms. |
+| Stacked sections | Hero, Medications, Leadership and Shop, on screens over 900 px. Ids sit on the slot around each section. |
+| Shop | Space is held by a skeleton (shown after 300 ms) that blurs into the photos. Listings with the same photo share one card. |
+| Pill nav | `.nav-pill` slides to the link of the section you are reading. |
 
 ### Rules of thumb
-- Animate only `transform` and `opacity` (GPU-cheap). Never animate `width`/`top` on scroll.
-- Keep durations between 0.2s (hover) and 0.8s (reveal). Use one easing everywhere: `cubic-bezier(.2,.8,.2,1)`.
-- One accent colour: Electric Lime `#C6FF3D` is either text on graphite (15:1+) or a fill with `#0A0A0C` text (16:1). Never lime text on white.
+- Animate only `transform` and `opacity` (GPU-cheap); a clip on one picture is fine. Never animate `width`/`top` on scroll.
+- One easing everywhere: `cubic-bezier(.2,.8,.2,1)`. Hover 180 ms in and 140 ms out, behind `@media (hover: hover)`. Press 0.97.
+- One idle motion per screen, one entrance per page.
+- Coral as text on `--bg-alt` is only 4.1:1: use it for large text and icons, not body copy.
 - Always check mobile with `document.documentElement.scrollWidth === innerWidth`. Unwrapped flex rows are the usual cause of overflow.
+- `body` uses `overflow-x: clip`. `hidden` would stop the stacked sections sticking.
 
 ## Library shortlist (licences checked on GitHub, 30 Oct 2026)
 
@@ -56,7 +46,5 @@ Everything lives in `index.html`, in the CSS block and script section both label
 
 **Attribution rule:** when borrowing MIT code, keep the copyright line in a comment next to it, e.g. `/* Adapted from Uiverse.io by @author (MIT) */`.
 
-## Possible next steps
-1. Add AutoAnimate (`https://cdn.jsdelivr.net/npm/@formkit/auto-animate@0.8.2/index.min.js`) to the medications grid for gliding filter transitions.
-2. Use anime.js SVG line-drawing for a small animated receptor or channel motif in the hero.
-3. Bring the reveal and pill patterns to PCCE once Danny is happy with SMV.
+## Waiting for content from Danny
+A still from the newest film for the hero (`HERO_STILL`) and the share picture (`assets/share.jpg`), TikTok covers (`TIKTOKS`), app icons and order (`APPS`), a photograph for About, and a separate photo for each capsule pot.

@@ -100,6 +100,7 @@
     .hamburger { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; background: none; border: 0; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
     .nav-mobile { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - var(--nav-h)); max-height: calc(100svh - var(--nav-h)); overflow-y: auto; background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: .75rem 5% 1.5rem; flex-direction: column; }
+    .nav-mobile:focus { outline: none; }
     .nav-mobile.open { display: flex; }
     .nav-mobile a:not(.btn) { display: flex; align-items: center; min-height: 52px; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
     .nav-mobile a.is-active { box-shadow: inset 3px 0 var(--accent); padding-left: .9rem; }
@@ -313,7 +314,6 @@
     .tt-card > svg { width: 34px; height: 34px; fill: currentColor; flex: none; }
     .tt-card b { display: block; font-weight: 600; line-height: 1.35; }
     .tt-card small { display: block; margin-top: .2rem; font-size: .9rem; color: #C9CDCE; }
-    .tt-frame { width: 100%; max-width: 325px; height: 740px; border: 0; border-radius: var(--r-card); background: var(--tiktok); }
 
     /* ── CLOSING, FOOTER ──────────────────────────────────── */
     .closing { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem 4rem; }
@@ -369,6 +369,8 @@
       .pill { flex: none; }
       .form-row { grid-template-columns: 1fr; }
       .product-options a { flex-direction: column; align-items: flex-start; gap: .1rem; }
+      .footer-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; width: 100%; gap: 0 1rem; }
+      .closing > *, .cta-buttons { width: 100%; }
       .cta-buttons .btn { flex: 1 1 0; padding-inline: .8rem; font-size: .92rem; }
     }
 
@@ -410,7 +412,7 @@
     </ul>
     <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile"><span></span><span></span><span></span></button>
   </div>
-  <div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile" id="navMobile" tabindex="-1">
     <a href="#medications">Medications</a>
     <a href="#leadership">Leadership</a>
     <a href="#shop">Shop</a>
@@ -744,19 +746,19 @@
     if (!s) return { transform: 'scale(.96)', borderRadius: '14px', opacity: 0 };   // no poster to grow from: a plain fade
     return { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${s})`, borderRadius: `${14 / s}px` };
   };
-  function openFilm(f, home, trigger) {
+  function openFilm(f, home, trigger, src) {
     if (playing) return;
     playing = { home, trigger };
-    const shown = home.querySelector('.poster');
+    const shown = home.querySelector('.poster');   // TikTok cards have none
     $('stageTitle').textContent = f.title;
-    stageFilm.innerHTML = `<img class="poster${shown.classList.contains('is-small') ? ' is-small' : ''}" src="${escapeHTML(shown.currentSrc || shown.src)}" alt="">`;
+    if (shown) stageFilm.innerHTML = `<img class="poster${shown.classList.contains('is-small') ? ' is-small' : ''}" src="${escapeHTML(shown.currentSrc || shown.src)}" alt="">`;
     // Made inside the press itself, or phones will not start the film
     const player = document.createElement('iframe');
     player.title = f.title;
     player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     player.allowFullscreen = true;
     player.referrerPolicy = 'strict-origin-when-cross-origin';
-    player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&playsinline=1&rel=0`;
+    player.src = src || `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&playsinline=1&rel=0`;
     const loaded = new Promise(r => player.addEventListener('load', r, { once: true }));
     stageFilm.append(player);
     lockPage(true);
@@ -988,10 +990,8 @@
   $('ttList').addEventListener('click', e => {
     const btn = e.target.closest('.tt-card');
     if (!btn) return;
-    const f = document.createElement('iframe');
-    f.className = 'tt-frame'; f.title = 'TikTok video player'; f.allow = 'autoplay; encrypted-media; fullscreen';
-    f.src = `https://www.tiktok.com/embed/v2/${btn.dataset.tt}`;
-    btn.replaceWith(f); f.focus();
+    // It opens in the film stage, so nothing on the page moves
+    openFilm({ title: btn.querySelector('b').textContent }, btn.parentElement, btn, `https://www.tiktok.com/embed/v2/${btn.dataset.tt}`);
   });
 
   // ── Scroll reveal: the three card grids, nothing else ──
@@ -1021,7 +1021,7 @@
       scrim.hidden = !open;
       lockPage(open);
       $('main').inert = $('footer').inert = open;
-      if (open) menu.querySelector('a').focus({ preventScroll: true });
+      if (open) menu.focus({ preventScroll: true });   // the next Tab lands on the first link
       else if (giveBack) btn.focus({ preventScroll: true });
     };
     const isOpen = () => menu.classList.contains('open');

@@ -60,7 +60,7 @@
     [data-topic="metabolic"], [data-filter="metabolic"] { --tc: var(--t-metabolic); }
     [data-topic="neuro"], [data-filter="neuro"] { --tc: var(--t-neuro); }
     [data-topic="mental"], [data-filter="mental"] { --tc: var(--t-mental); }
-    [data-topic="more"], [data-filter="more"] { --tc: var(--t-more); }
+    [data-topic="pain"], [data-filter="pain"], [data-topic="more"], [data-filter="more"] { --tc: var(--t-more); }
     [data-topic="leadership"] { --tc: var(--t-leadership); }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -128,7 +128,7 @@
       .btn-youtube:hover { background: #C40000; }
       .btn-tiktok:hover { background: #25252b; }
       .text-link:hover { background-size: 100% 2px; }
-      .text-link:hover .arrow { transform: translateX(4px); transition-duration: .18s; }
+      .text-link:hover .arrow, .end-card:hover .arrow { transform: translateX(4px); transition-duration: .18s; }
     }
 
     /* ── HERO ─────────────────────────────────────────────── */
@@ -145,14 +145,14 @@
     .hero-film .film-play.no-cover { display: none; }
     .hero-film .film-meta { margin: 0; font-size: .95rem; color: var(--muted); }
     .hero-film .film-title { font-size: 1.15rem; margin: .1rem 0 .85rem; }
-    .hero-art { position: relative; width: min(46vw, 660px, calc(100vh - var(--nav-h) - 3rem)); width: min(46vw, 660px, calc(100svh - var(--nav-h) - 3rem)); aspect-ratio: 1; }
+    .hero-art { position: relative; width: min(44vw, 592px, calc(100vh - var(--nav-h) - 3rem)); width: min(44vw, 592px, calc(100svh - var(--nav-h) - 3rem)); aspect-ratio: 1; }
     .hero-art img { position: absolute; width: var(--s); left: var(--l); top: var(--t); height: auto; mix-blend-mode: lighten; mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); }
-    .hero-art img:nth-child(1) { --n: 1; --s: 33%; --l: 1%;  --t: 6%; }
-    .hero-art img:nth-child(2) { --n: 2; --s: 38%; --l: 61%; --t: 2%; }
-    .hero-art img:nth-child(3) { --n: 3; --s: 36%; --l: 0%;  --t: 62%; }
-    .hero-art img:nth-child(4) { --n: 4; --s: 36%; --l: 65%; --t: 36%; }
-    .hero-art img:nth-child(5) { --n: 5; --s: 34%; --l: 41%; --t: 66%; }
-    .hero-art img:nth-child(6) { --n: 6; --s: 48%; --l: 24%; --t: 18%; }
+    .hero-art img:nth-child(1) { --n: 1; --s: 40%; --l: -2%; --t: 1%; }
+    .hero-art img:nth-child(2) { --n: 2; --s: 44%; --l: 58%; --t: -2%; }
+    .hero-art img:nth-child(3) { --n: 3; --s: 42%; --l: -4%; --t: 58%; }
+    .hero-art img:nth-child(4) { --n: 4; --s: 42%; --l: 62%; --t: 37%; }
+    .hero-art img:nth-child(5) { --n: 5; --s: 40%; --l: 35%; --t: 63%; }
+    .hero-art img:nth-child(6) { --n: 6; --s: 54%; --l: 20%; --t: 15%; }
 
     /* ── SECTIONS ─────────────────────────────────────────── */
     section { padding: 6.5rem 5%; position: relative; }
@@ -184,17 +184,12 @@
       .film-play:hover { transform: translateY(-4px); transition-duration: .18s; }
       .film-play:hover::before { content: ""; position: absolute; inset: 0 0 -4px; }   /* fills the gap it leaves */
     }
-    /* Topic header: the artwork at size, on the page's own ground */
-    .topic-head { display: flex; flex-direction: column; justify-content: center; aspect-ratio: 9 / 16; min-width: 0; }
-    .topic-art { min-height: 0; }
-    .topic-head:has(img + img) .topic-art { flex: 1; }
-    .topic-art img, .lead-art { mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); }
-    .topic-art img { width: 100%; max-height: 100%; aspect-ratio: 1; object-fit: cover; }
-    .topic-art svg { display: block; width: 74%; margin: 0 auto 1.6rem; transform: rotate(-24deg); }
-    .topic-head:has(img + img) .topic-art { display: grid; grid-template-rows: repeat(2, minmax(0,1fr)); justify-items: start; }
-    .topic-head:has(img + img) img { width: auto; height: 100%; min-height: 0; }
-    .topic-name { font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--tc); margin-top: .75rem; }
-    .topic-count { color: var(--muted); font-size: .95rem; margin-top: .2rem; }
+    /* The last cell of a short row: the playlist, with the topic art */
+    .end-card { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-width: 0; padding: 1rem; border-radius: var(--r-card); background: var(--ground); text-align: center; font-weight: 600; line-height: 1.35; text-decoration: none; }
+    .end-art { display: flex; justify-content: center; }
+    .end-art img { flex: 0 1 200px; min-width: 0; height: auto; mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); }
+    .end-label { text-decoration: underline; text-underline-offset: 4px; }
+    .lead-art { mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); }
 
     .filter-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 2.75rem; }
     .pill {
@@ -207,12 +202,12 @@
     .pill-count { font-size: .85rem; font-weight: 600; opacity: .8; font-variant-numeric: tabular-nums; }
     @media (hover: hover) { .pill:hover { border-color: var(--tc, var(--accent)); } }
 
-    .leadership-inner { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: center; }
+    .leadership-inner { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: start; }
     .leadership-inner .series-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .leadership-copy { padding-right: 2.5rem; }
     .leadership-copy .section-title { font-size: clamp(2.1rem, 3.6vw, 3.1rem); }
     .lead-art { width: min(100%, 260px); margin: 0 0 1rem -1.5rem; }
-    .phone-only { display: none; }
+    .leadership-copy .section-foot { margin-top: 1rem; }
 
     /* ── FILM STAGE: a poster grows into the player ───────── */
     .stage { position: fixed; inset: 0; margin: auto; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: none; color: var(--white); overflow: hidden; }
@@ -380,14 +375,6 @@
       .series-grid, .shop-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.9rem 1rem; }
       .leadership-inner .series-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .leadership-copy .lead-art { display: none; }
-      .phone-only { display: flex; }
-      /* Every topic fills its rows: beside an odd number of films the header takes a
-         place in the grid, above an even number it lies across both columns */
-      .topic-head.is-even { grid-column: 1 / -1; aspect-ratio: auto; display: grid; grid-template-columns: 1fr auto; align-items: end; }
-      .topic-head.is-even .topic-art { grid-area: 1 / 2 / 3 / 3; grid-template: auto / auto auto; }
-      .topic-head.is-even .topic-art img { width: 84px; height: 84px; }
-      .topic-head.is-even .topic-name { margin: 0; font-size: 1.4rem; }
-      .topic-head.is-even .topic-count { margin: 0; align-self: start; }
       .film-meta { font-size: .8rem; }
       .section-foot { margin-top: 2rem; }
       .app-shelf { margin-top: 1.5rem; }
@@ -485,7 +472,7 @@
     <p class="sr-only" id="medFilterStatus" aria-live="polite"></p>
     <div class="series-grid" id="medicationsGrid"></div>
     <noscript><p>The films are all on <a class="inline-link" href="https://www.youtube.com/@ScienceMadeVisual">YouTube</a>.</p></noscript>
-    <div class="section-foot"><a class="text-link" href="https://youtube.com/playlist?list=PLNrMcS-BlJSAmRJvX6ASfMua8TGc0dV-u" target="_blank" rel="noopener">Medications playlist on YouTube <span class="arrow" aria-hidden="true">→</span></a></div>
+    <div class="section-foot" id="medicationsFoot"><a class="text-link" href="https://youtube.com/playlist?list=PLNrMcS-BlJSAmRJvX6ASfMua8TGc0dV-u" target="_blank" rel="noopener">Medications playlist on YouTube <span class="arrow" aria-hidden="true">→</span></a></div>
   </div>
 </section></div>
 
@@ -496,7 +483,7 @@
       <img class="lead-art" src="images/topics/leadership.jpg" alt="" width="320" height="320" loading="lazy" decoding="async">
       <h2 class="section-title">Leading in pharmacy and healthcare</h2>
       <p class="section-subtitle">What it takes to lead a clinical team, from using the expertise around you to keeping your most experienced clinicians.</p>
-      <div class="section-foot" style="margin-top:1rem"><a class="text-link" href="https://youtube.com/playlist?list=PLNrMcS-BlJSD9ln4zuPqepJMa-X3svrkp" target="_blank" rel="noopener">Leadership playlist on YouTube <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="section-foot" id="leadershipFoot"><a class="text-link" href="https://youtube.com/playlist?list=PLNrMcS-BlJSD9ln4zuPqepJMa-X3svrkp" target="_blank" rel="noopener">Leadership playlist on YouTube <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
     <div class="series-grid" id="leadershipGrid"></div>
   </div>
@@ -679,8 +666,7 @@
       { id: 'TII6ds7Qd-s', title: 'Episode 7 · SSRIs & SNRIs Explained by a Pharmacist' },
       { id: '78j6NRIsgrM', title: 'Antidepressants: The Myths vs Studies & What the Evidence Actually Says' },
       { id: 'jI_DpCFIp78', title: 'Episode 9 · How Oxycodone Works' },
-      { id: 'RCem4QFmMmA', title: 'Episode 10 · How Morphine Actually Works' },
-      { id: 'o9mJMkaXnAw', title: 'Pharmacology Is a Road Trip: the Pharmacology Made Visual App' }
+      { id: 'RCem4QFmMmA', title: 'Episode 10 · How Morphine Actually Works' }
     ],
     leadership: [
       { id: 'UFZdjqLfsf4', title: 'Pharmacy & Healthcare Leadership: A New Series' },
@@ -693,13 +679,14 @@
   // field. First match wins; anything unmatched is tagged "More".
   // `art` is the artwork in images/topics/ shown large at the head of the topic.
   const TOPICS = [
-    { key: 'cardio',      label: 'Cardiovascular',    art: ['ccb', 'statins'],   match: /calcium channel|statin|beta.?blocker|ace inhibitor|anticoagul/i },
+    { key: 'cardio',      label: 'Cardiovascular',    art: ['ccb', 'statins'],   match: /calcium channel|statin|inclisiran|cholesterol|beta.?blocker|ace inhibitor|anticoagul|doac/i },
     { key: 'antibiotics', label: 'Antibiotics',       art: ['macrolides'],       match: /penicillin|macrolide|antibiotic/i },
     { key: 'metabolic',   label: 'Diabetes & weight', art: ['glp1', 'sglt2'],    match: /glp-1|sglt2|diabetes|insulin|metformin|weight/i },
     { key: 'neuro',       label: 'Neurology',         art: ['careldopa'],        match: /careldopa|parkinson|epilep|migraine/i },
-    { key: 'mental',      label: 'Mental health',     art: ['ssri', 'evidence'], match: /ssri|snri|antidepress|anxiety/i }
+    { key: 'mental',      label: 'Mental health',     art: ['ssri', 'evidence'], match: /ssri|snri|antidepress|anxiety/i },
+    { key: 'pain',        label: 'Pain relief',       art: [],                   match: /morphine|codone|codeine|opioid|orphine|fentanyl|paracetamol|ibuprofen|nsaid/i }
   ];
-  const MORE = { key: 'more', label: 'More', art: [] };
+  const MORE = { key: 'more', label: 'Other medicines', art: [] };   // only shows if a title matches nothing above
   const LEADERSHIP = { key: 'leadership', label: 'Leadership' };
 
   // One shape for every film. &amp; is undone first so an older-style title is never escaped twice
@@ -734,18 +721,31 @@
       <p class="film-meta">${PLAY}${escapeHTML(f.topic.label)}${f.ep ? `, ep ${f.ep}` : ''}</p>
       <p class="film-title">${escapeHTML(f.title)}</p>
     </div>`;
-  const capsuleArt = c => `<path d="M9 1h13v16H9a8 8 0 0 1 0-16z" fill="var(${c})"/><path d="M22 1h13a8 8 0 0 1 0 16H22z" fill="#F1FAFA"/><rect x="7" y="4" width="28" height="2.6" rx="1.3" fill="#fff" opacity=".5"/>`;
-  const topicHead = (t, n) => `
-    <div class="topic-head${n % 2 ? '' : ' is-even'}" data-topic="${t.key}">
-      <div class="topic-art">${t.art.map(a => `<img src="images/topics/${a}.jpg" alt="" width="320" height="320" loading="lazy" decoding="async">`).join('')
-        || `<svg viewBox="0 0 44 18" aria-hidden="true">${capsuleArt('--t-more')}</svg>`}</div>
-      <h3 class="topic-name">${escapeHTML(t.label)}</h3>
-      <p class="topic-count">${n} film${n === 1 ? '' : 's'}</p>
-    </div>`;
-
   const groups = [...TOPICS, MORE].map(t => ({ t, films: meds.filter(f => f.topic === t) })).filter(g => g.films.length);
-  $('medicationsGrid').innerHTML = groups.map(g => topicHead(g.t, g.films.length) + g.films.map(filmCard).join('')).join('');
-  $('leadershipGrid').innerHTML = '<div class="topic-head phone-only"><div class="topic-art"><img src="images/topics/leadership.jpg" alt="" width="320" height="320" loading="lazy" decoding="async"></div></div>' + lead.map(filmCard).join('');
+  $('medicationsGrid').innerHTML = groups.flatMap(g => g.films).map(filmCard).join('');
+  $('leadershipGrid').innerHTML = lead.map(filmCard).join('');
+
+  // Every row is full: when the films stop short of the edge, the playlist link takes
+  // the rest of the row. When they fill it, the same link sits underneath.
+  const endCard = (grid, foot) => {
+    const link = foot.querySelector('a'), card = document.createElement('a');
+    card.className = 'end-card'; card.href = link.href; card.target = '_blank'; card.rel = 'noopener';
+    grid.append(card);
+    return art => {
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      const gap = (cols - grid.querySelectorAll('.film:not([hidden])').length % cols) % cols;
+      card.innerHTML = `<span class="end-art">${art.slice(0, Math.max(1, gap)).map(n => `<img src="images/topics/${n}.jpg" alt="" width="320" height="320">`).join('')}</span><span class="end-label">${link.innerHTML}</span>`;
+      card.style.gridColumn = `span ${gap || 1}`;
+      card.hidden = !gap; foot.hidden = !!gap;
+    };
+  };
+  const ANY_ART = ['ccb', 'careldopa', 'ssri', 'glp1'];
+  let medArt = ANY_ART;
+  const endMeds = endCard($('medicationsGrid'), $('medicationsFoot')), endLead = endCard($('leadershipGrid'), $('leadershipFoot'));
+  const fillRows = () => { endMeds(medArt); endLead(['leadership']); };
+  fillRows();
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; fillRows(); } });
   $('filmCount').textContent = meds.length;   // the same count as the filter's All
 
   // ── Hero: the topic art leads, with the newest numbered episode beside its button ──
@@ -828,8 +828,7 @@
   // ── Drug-class filter ──
   (() => {
     const wrap = $('medFilters'), status = $('medFilterStatus');
-    const cards = [...$('medicationsGrid').children];   // topic headers and films
-    const isFilm = c => c.classList.contains('film');
+    const cards = [...$('medicationsGrid').querySelectorAll('.film')], end = $('medicationsGrid').querySelector('.end-card');
     wrap.innerHTML = [{ t: { key: 'all', label: 'All' }, films: meds }, ...groups].map(({ t, films }) => `
       <button type="button" class="pill" data-filter="${t.key}" aria-pressed="${t.key === 'all'}">${escapeHTML(t.label)} <span class="pill-count">${films.length}</span></button>`).join('');
     // Gliding filter (FLIP): leaving cards fade out, staying cards slide to
@@ -842,6 +841,7 @@
       const key = btn.dataset.filter;
       const matches = card => key === 'all' || card.dataset.topic === key;
       const token = ++run;
+      status.textContent = `Showing ${cards.filter(matches).length} of ${meds.length} films`;
       wrap.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', p === btn));
       cards.forEach(card => card.getAnimations().forEach(a => a.cancel()));
       const before = new Map(cards.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
@@ -854,9 +854,12 @@
           card.hidden = !matches(card);
           if (!card.hidden) card.removeAttribute('data-reveal');
         });
-        const shown = cards.filter(c => !c.hidden);
-        status.textContent = `Showing ${shown.filter(isFilm).length} of ${meds.length} films`;
+        const shown = cards.filter(c => !c.hidden), topic = TOPICS.find(t => t.key === key);
+        medArt = topic && topic.art.length ? topic.art : ANY_ART;
+        endMeds(medArt);
+        end.removeAttribute('data-reveal');
         if (!glide) return;
+        if (!end.hidden) end.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 120, easing: EASE, fill: 'backwards' });
         shown.forEach(card => {
           const from = before.get(card), to = card.getBoundingClientRect();
           if (from) {

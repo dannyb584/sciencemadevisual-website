@@ -26,12 +26,12 @@
   <style>
     /* ── TOKENS ───────────────────────────────────────────────
        Deep sea teal ground, coral for actions, one colour per drug class.
-       Three radii only: control, card, sheet. Everything uses these names. */
+       Three radii only: button, card, control. Everything uses these names. */
     :root {
       --ground:      #05424E;   /* the ground the topic art is painted on, so the art sits in the page */
       --bg:          #073B44;
       --bg-alt:      #084650;
-      --deep:        #031C21;   /* behind the stacked sections and the film stage */
+      --deep:        #031C21;   /* the darkest sections, and behind the film stage */
       --card:        #0E4A54;
       --border:      rgba(255,255,255,.14);
       --border-field: rgba(255,255,255,.45);
@@ -49,7 +49,6 @@
       --t-neuro: #C2B0FF; --t-mental: #FF8FC8; --t-more: var(--aqua); --t-leadership: #8CC4FF;
       --r-control:   999px;
       --r-card:      14px;
-      --r-sheet:     28px;
       --shadow:      0 8px 30px rgba(3,28,33,.45);
       --shadow-lg:   0 20px 60px rgba(3,28,33,.6);
       --ease:        cubic-bezier(.2,.8,.2,1);
@@ -65,7 +64,6 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
-    /* clip, not hidden: hidden would stop the stacked sections from sticking */
     body { font-family: 'Inter', sans-serif; color: var(--white); background: var(--bg); line-height: 1.6; overflow-x: clip; }
     html.is-locked { overflow: hidden; }
     a { color: inherit; }
@@ -132,7 +130,7 @@
     }
 
     /* ── HERO ─────────────────────────────────────────────── */
-    #hero > section {
+    #hero {
       min-height: min(100vh, 900px); min-height: min(100svh, 900px); padding: calc(var(--nav-h) + 1.5rem) 5% 2rem;
       background: var(--ground); display: flex; align-items: center;
     }
@@ -322,27 +320,6 @@
     .footer-links a { display: block; min-width: 44px; padding-block: .8rem; text-decoration: none; color: var(--muted); font-size: .95rem; transition: color .14s; }
     .footer-copy { color: var(--muted-dark); font-size: .9rem; }
 
-    /* ── STACKED SECTIONS (wide screens, motion allowed) ──── */
-    .flow { background: var(--deep); }
-    .is-flowing > * > section {
-      position: sticky; min-height: 100svh; overflow: clip;
-      top: min(0px, calc(100svh - var(--h, 100svh)));   /* a tall section scrolls to its end, then pins */
-      transform-origin: 50% calc(100% - 50svh); transform: scale(calc(1 - .05 * var(--p, 0)));
-    }
-    .is-flowing > * + * > section { border-radius: var(--r-sheet) var(--r-sheet) 0 0; }
-    .is-flowing > :not(:last-child) { margin-bottom: -100svh; view-timeline: --slot; }
-    .is-flowing > :not(:last-child)::after { content: ""; display: block; height: 100svh; }
-    .is-flowing > * > section::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--deep); pointer-events: none; opacity: calc(.45 * var(--p, 0)); }
-    @supports (animation-timeline: view()) {
-      .is-flowing > :not(:last-child) > section { animation: flow-back linear both; }
-      .is-flowing > :not(:last-child) > section::after { animation: flow-dim linear both; }
-      .is-flowing > :not(:last-child) > section, .is-flowing > :not(:last-child) > section::after {
-        animation-timeline: --slot; animation-range: contain calc(100% - 100svh) contain 100%;
-      }
-    }
-    @keyframes flow-back { to { transform: scale(.95); } }
-    @keyframes flow-dim { to { opacity: .45; } }
-
     /* ── REVEAL: the three card grids only ────────────────── */
     @media (prefers-reduced-motion: no-preference) {
       .motion [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
@@ -370,7 +347,7 @@
       .series-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
     }
     @media (max-width: 700px) {
-      #hero > section { padding-top: calc(var(--nav-h) + .5rem); min-height: 0; }
+      #hero { padding-top: calc(var(--nav-h) + .5rem); min-height: 0; }
       .hero-inner { grid-template-columns: 1fr; gap: 1rem; }
       .hero-art { order: -1; width: min(100%, 420px); aspect-ratio: 1 / .92; margin-inline: auto; }
       .hero-copy h1 { font-size: min(14.2vw, 4.5rem); margin-bottom: 1rem; }
@@ -441,11 +418,9 @@
 <div class="nav-scrim" id="navScrim" hidden></div>
 
 <main id="main" tabindex="-1">
-<!-- The first four sections stack like sheets on wide screens. Ids sit on the slots, not the sections -->
-<div class="flow" id="flow">
 
 <!-- ── HERO ─────────────────────────────────────────────── -->
-<div id="hero"><section>
+<section id="hero">
   <div class="hero-inner">
     <div class="hero-copy">
       <h1>Science,<br>made visual.</h1>
@@ -463,10 +438,10 @@
       <img src="images/topics/ccb.jpg" alt="" width="320" height="320" fetchpriority="high">
     </div>
   </div>
-</section></div>
+</section>
 
 <!-- ── MEDICATIONS SERIES ───────────────────────────────── -->
-<div id="medications"><section class="on-alt">
+<section id="medications" class="on-alt">
   <div class="section-inner">
     <h2 class="section-title">How your medicines work</h2>
     <p class="section-subtitle">Each film takes one medicine and shows what it does inside the body, in three minutes or less. Made for nursing and medical students, and for anyone curious about their own prescription.</p>
@@ -476,10 +451,10 @@
     <noscript><p>The films are all on <a class="inline-link" href="https://www.youtube.com/@ScienceMadeVisual">YouTube</a>.</p></noscript>
     <div class="section-foot" id="medicationsFoot"><a class="text-link" href="https://youtube.com/playlist?list=PLNrMcS-BlJSAmRJvX6ASfMua8TGc0dV-u" target="_blank" rel="noopener">Medications playlist on YouTube <span class="arrow" aria-hidden="true">→</span></a></div>
   </div>
-</section></div>
+</section>
 
 <!-- ── LEADERSHIP SERIES ────────────────────────────────── -->
-<div id="leadership"><section class="on-base">
+<section id="leadership" class="on-base">
   <div class="section-inner leadership-inner">
     <div class="leadership-copy">
       <img class="lead-art" src="images/topics/leadership.jpg" alt="" width="320" height="320" loading="lazy" decoding="async">
@@ -489,10 +464,10 @@
     </div>
     <div class="series-grid" id="leadershipGrid"></div>
   </div>
-</section></div>
+</section>
 
 <!-- ── SHOP ─────────────────────────────────────────────── -->
-<div id="shop"><section class="on-alt">
+<section id="shop" class="on-alt">
   <div class="section-inner">
     <h2 class="section-title">3D printed designs</h2>
     <p class="section-subtitle">Danny designs and prints these as Lunchbox Designs. Some arrive finished; the STL files are for printing at home.</p>
@@ -503,8 +478,7 @@
     </div>
     <div class="section-foot"><a class="text-link" href="https://www.etsy.com/uk/shop/LunchboxDesignsUK" target="_blank" rel="noopener">Lunchbox Designs on Etsy <span class="arrow" aria-hidden="true">→</span></a></div>
   </div>
-</section></div>
-</div><!-- /flow -->
+</section>
 
 <!-- ── APPS ─────────────────────────────────────────────── -->
 <section id="apps" class="on-base">
@@ -1039,33 +1013,6 @@
     shopReady.then(() => reveal($('shopGrid')));
   }
 
-  // ── Stacked sections: wide screens only. On a phone most sections are far taller than the screen ──
-  if (motion) (() => {
-    const flow = $('flow'), slots = [...flow.children], wide = matchMedia('(min-width: 901px)');
-    const sizes = new ResizeObserver(() => slots.forEach(s => s.style.setProperty('--h', `${s.firstElementChild.offsetHeight}px`)));
-    slots.forEach(s => sizes.observe(s.firstElementChild));
-    const set = () => flow.classList.toggle('is-flowing', wide.matches);
-    set(); wide.addEventListener('change', set);
-    // Keyboard: never leave focus on something the next section is covering
-    flow.addEventListener('focusin', e => {
-      if (!wide.matches) return;
-      const slot = slots.find(s => s.contains(e.target)), next = slot && slot.nextElementSibling;
-      if (next && e.target.matches(':focus-visible') &&
-          next.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) slot.scrollIntoView();
-    });
-    if (CSS.supports('animation-timeline: view()')) return;     // CSS does the rest
-    let queued = false;
-    const paint = () => {
-      queued = false;
-      slots.slice(0, -1).forEach((s, i) => {
-        const p = 1 - slots[i + 1].getBoundingClientRect().top / innerHeight;
-        s.style.setProperty('--p', wide.matches ? Math.min(Math.max(p, 0), 1) : 0);
-      });
-    };
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-    paint();
-  })();
-
   // ── Nav: phone menu, and the pill that follows the section you are reading ──
   (() => {
     const btn = $('hamburgerBtn'), menu = $('navMobile'), scrim = $('navScrim');
@@ -1087,7 +1034,7 @@
 
     const pill = document.querySelector('.nav-pill');
     const links = [...document.querySelectorAll('.nav-links a[href^="#"], .nav-mobile a[href^="#"]')];
-    const stops = [...document.querySelectorAll('#flow > [id], main > section[id]')];
+    const stops = [...document.querySelectorAll('main > section[id]')];
     let current, queued = false;
     const setActive = () => {
       let desktop = null;
@@ -1100,7 +1047,7 @@
       pill.classList.toggle('on', !!desktop && desktop.offsetWidth > 0);
       if (desktop) { pill.style.setProperty('--x', `${desktop.offsetLeft}px`); pill.style.setProperty('--w', `${desktop.offsetWidth}px`); }
     };
-    // Stacked sections overlap, so take the last one whose top has passed the middle of the screen
+    // The last section whose top has passed the middle of the screen
     const look = () => {
       queued = false;
       const now = stops.filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop();
